@@ -1,0 +1,43 @@
+{
+  "keywords": [
+    "霸王茶姬可可系列",
+    "云漫可可",
+    "橙巧可可",
+    "可可黑森林"
+  ],
+  "filters": {
+    "sort": "最新",
+    "note_type": "不限",
+    "time_range": "不限",
+    "search_range": "不限",
+    "distance": "不限"
+  },
+  "crawler_settings": {
+    "max_notes_per_kw": 100,
+    "max_comments": 15,
+    "max_sub_comments": 3,
+    "max_comments_total_per_note": 40
+  },
+  "start_time": "2026-11-02 20:51:48",
+  "end_time": "2026-11-02 20:58:05",
+  "duration_seconds": 376,
+  "keyword_stats": {
+    "霸王茶姬可可系列": {
+      "found": 0,
+      "crawled": 0
+    },
+    "云漫可可": {
+      "found": 100,
+      "crawled": 10
+    }
+  },
+  "skipped_invalid_cards": 24,
+  "final_stats": {
+    "total_csv_rows": 10032,
+    "total_notes": 1140,
+    "total_comments": 9489,
+    "parent_comments": 4426,
+    "sub_comments": 5063,
+    "author_comments": 1821
+  }
+}
