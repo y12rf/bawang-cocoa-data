@@ -23,6 +23,7 @@
 
 ```text
 ├── .gitignore
+├── .env.example                             # 环境变量配置示例
 ├── requirements.txt
 ├── README.md
 │
@@ -131,7 +132,7 @@
 # 1. 规则预清洗
 .venv/Scripts/python.exe 02_preclean/preclean.py
 
-# 2. Jev 模型语义过滤与打标 (需在 .env 中配置 API_KEY)
+# 2. Jev 模型语义过滤与打标 (需先将 .env.example 复制为 .env 并填入 API_KEY)
 .venv/Scripts/python.exe 03_jev_labeled/jev_labeler.py --stage both --workers 20
 
 # 3. 生成 Gephi 网络文件与渲染图

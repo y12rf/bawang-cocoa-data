@@ -161,9 +161,7 @@ def export_styled_gexf(G: nx.Graph, pos: dict, out_path: str, directed: bool = F
     tree.write(out_path, encoding="utf-8", xml_declaration=True)
 
 
-# =============================================================================
 # 网络 1：消费者痛点 × 产品 × 具象概念共现网络 (Pain & Semantic Co-occurrence Network)
-# =============================================================================
 def build_network_1(comm_df: pd.DataFrame):
     pain_map = {
         "p_sweet_greasy_prob": ("痛点:甜腻糊嘴", "PainPoint"),
@@ -393,9 +391,7 @@ def build_network_1(comm_df: pd.DataFrame):
     }
 
 
-# =============================================================================
 # 网络 2：三款单品 × 九大痛点加权二部网络 (Product × Pain Point Bipartite Network)
-# =============================================================================
 def build_network_2(comm_df: pd.DataFrame):
     products = {
         "yunman": "云漫可可",
@@ -613,9 +609,7 @@ def build_network_2(comm_df: pd.DataFrame):
     return edges_b_df.head(15).to_dict(orient="records")
 
 
-# =============================================================================
 # 网络 3：小红书用户与博主评论互动有向网络 (User Interaction & KOC Network)
-# =============================================================================
 def build_network_3(comm_df: pd.DataFrame, author_df: pd.DataFrame, notes_df: pd.DataFrame):
     valid_nids = set(notes_df["笔记ID"])
     all_c = pd.concat(

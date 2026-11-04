@@ -65,12 +65,10 @@ def main():
     notes_df["consumer_comms"] = pd.to_numeric(notes_df["消费者评论数"], errors="coerce").fillna(0)
     notes_df["sentiment_score"] = pd.to_numeric(notes_df["sentiment_score"], errors="coerce").fillna(2.0)
 
-    # =========================================================================
     # 表 1：九大痛点优先级四象限表 (tableau_pain_quadrant.csv)
     # 横轴：痛点提及率 (Breadth %)
     # 纵轴：命中该痛点时的差评拔草率 (Churn Severity %，即 sentiment < 1.6 或 repurchase < 0.85 的比例)
     # 气泡大小：Jev 连续概率累积权重 (Probability Mass)
-    # =========================================================================
     n_total_comm = len(comm_df)
     comm_df["is_churn"] = (comm_df["sentiment_score"] < 1.65) | (comm_df["repurchase_score"] < 0.85)
 
@@ -103,9 +101,7 @@ def main():
     quad_df = pd.DataFrame(quad_rows).sort_values("命中评论数", ascending=False)
     quad_df.to_csv(os.path.join(OUT_DIR, "tableau_pain_quadrant.csv"), index=False, encoding="utf-8-sig")
 
-    # =========================================================================
     # 表 2：单品 × 九大痛点交叉热力图表 (tableau_product_pain_heatmap.csv)
-    # =========================================================================
     heat_rows = []
     for pk in ["yunman", "chengqiao", "heisenlin", "merch_pack", "series_general"]:
         pname_cn = PROD_CN[pk]
@@ -131,9 +127,7 @@ def main():
     heat_df = pd.DataFrame(heat_rows)
     heat_df.to_csv(os.path.join(OUT_DIR, "tableau_product_pain_heatmap.csv"), index=False, encoding="utf-8-sig")
 
-    # =========================================================================
     # 表 3：每日声量与口碑演化趋势表 (tableau_daily_trend.csv, 2026-10-24 至 2026-11-02)
-    # =========================================================================
     comm_df["date"] = comm_df["评论发布时间"].str[:10]
     notes_df["date"] = notes_df["笔记发布时间"].str[:10]
 
@@ -172,9 +166,7 @@ def main():
     trend_df = pd.DataFrame(trend_rows)
     trend_df.to_csv(os.path.join(OUT_DIR, "tableau_daily_trend.csv"), index=False, encoding="utf-8-sig")
 
-    # =========================================================================
     # 表 4：消费驱动力 × 笔记体裁 × 传播互动表现表 (tableau_driver_and_posttype.csv)
-    # =========================================================================
     driver_cn = {
         "taste_driven": "产品口味驱动",
         "ip_driven": "萌趣趣IP周边驱动",
@@ -211,10 +203,8 @@ def main():
     notes_export["点赞对数_Log10"] = np.log10(notes_export["note_likes"] + 1).round(3)
     notes_export.to_csv(os.path.join(OUT_DIR, "tableau_notes_driver_posttype.csv"), index=False, encoding="utf-8-sig")
 
-    # =========================================================================
     # 表 5：各省份区域声量与痛点分布表 (tableau_province_geo.csv)
     # 计算各省最具代表性的特异痛点 (Relative Lift Over National Mean)，避免所有省都被全局第一的“甜腻”刷屏
-    # =========================================================================
     geo_comm = comm_df[comm_df["评论IP属地"] != ""].copy()
     nat_means = {item[0]: float(pd.to_numeric(comm_df[item[0]], errors="coerce").mean()) for item in PAIN_META}
     geo_rows = []
@@ -252,9 +242,7 @@ def main():
         geo_df.to_excel(writer, sheet_name="5_各省区域声量与痛点", index=False)
         comm_df.to_excel(writer, sheet_name="6_消费者评论全量明细", index=False)
 
-    # =========================================================================
     # 绘制出版级大图 Fig 4：痛点优先级四象限矩阵 + 单品×痛点发生率热力图 (双联核心洞察图)
-    # =========================================================================
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16.0, 7.2), dpi=300, gridspec_kw={"width_ratios": [1.12, 1.0]})
     fig.patch.set_facecolor("#FFFFFF")
 
@@ -376,9 +364,7 @@ def main():
     plt.savefig(os.path.join(OUT_DIR, "fig4_tableau_pain_quadrant_and_heatmap.png"), dpi=300, bbox_inches="tight")
     plt.close()
 
-    # =========================================================================
     # 绘制出版级大图 Fig 5：多维营销洞察看板（消费驱动力 vs 每日声量口碑剪刀差 vs Top省份分布）
-    # =========================================================================
     fig = plt.figure(figsize=(16.0, 9.2), dpi=300)
     fig.patch.set_facecolor("#FFFFFF")
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], width_ratios=[1.0, 1.15], hspace=0.34, wspace=0.25)

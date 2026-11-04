@@ -1,6 +1,7 @@
-# Environment & Secrets (CRITICAL: Never commit credentials)
+# Environment & Secrets
 .env
 *.env
+!.env.example
 cookies.json
 *.pem
 *.key
