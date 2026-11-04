@@ -1,0 +1,396 @@
+{
+  "network_1_pain_semantic_cooccurrence": {
+    "nodes": 25,
+    "edges": 152,
+    "modularity_Q": 0.1423,
+    "communities_count": 4,
+    "communities": [
+      [
+        "去冰/少冰",
+        "可可黑森林",
+        "喜茶/奈雪对比",
+        "好喝醇厚/回购",
+        "微糖/不加糖",
+        "热饮/温热",
+        "痛点:价格嫌贵",
+        "痛点:热量焦虑",
+        "痛点:甜腻糊嘴",
+        "芝士云顶/奶盖",
+        "阿华田/高乐高感"
+      ],
+      [
+        "39感冒灵/中药味",
+        "橙巧可可",
+        "橙香/橙皮丁",
+        "痛点:寡淡如水",
+        "痛点:苦涩怪味"
+      ],
+      [
+        "买一送一/用券",
+        "痛点:周边断货",
+        "痛点:门店体验差",
+        "联名挂卡/贴纸",
+        "萌趣趣冰箱贴"
+      ],
+      [
+        "云漫可可",
+        "普洱/茶底味",
+        "痛点:失眠心悸",
+        "痛点:肠胃腹泻"
+      ]
+    ],
+    "top_weighted_degree": [
+      [
+        "好喝醇厚/回购",
+        792.7790000000001
+      ],
+      [
+        "云漫可可",
+        550.555
+      ],
+      [
+        "微糖/不加糖",
+        470.158
+      ],
+      [
+        "痛点:甜腻糊嘴",
+        424.929
+      ],
+      [
+        "橙巧可可",
+        399.977
+      ],
+      [
+        "可可黑森林",
+        373.60100000000006
+      ],
+      [
+        "去冰/少冰",
+        355.923
+      ],
+      [
+        "热饮/温热",
+        324.34000000000003
+      ],
+      [
+        "痛点:苦涩怪味",
+        288.051
+      ],
+      [
+        "橙香/橙皮丁",
+        232.01499999999996
+      ]
+    ],
+    "top_betweenness": [
+      [
+        "好喝醇厚/回购",
+        0.532608695652174
+      ],
+      [
+        "云漫可可",
+        0.4311594202898551
+      ],
+      [
+        "痛点:门店体验差",
+        0.21739130434782608
+      ],
+      [
+        "痛点:甜腻糊嘴",
+        0.15217391304347827
+      ],
+      [
+        "橙巧可可",
+        0.09057971014492754
+      ],
+      [
+        "痛点:苦涩怪味",
+        0.08333333333333333
+      ],
+      [
+        "可可黑森林",
+        0.03260869565217391
+      ],
+      [
+        "萌趣趣冰箱贴",
+        0.007246376811594203
+      ]
+    ],
+    "top_edges": [
+      {
+        "u": "云漫可可",
+        "v": "好喝醇厚/回购",
+        "weight": 89.329
+      },
+      {
+        "u": "好喝醇厚/回购",
+        "v": "微糖/不加糖",
+        "weight": 86.7
+      },
+      {
+        "u": "好喝醇厚/回购",
+        "v": "橙巧可可",
+        "weight": 85.149
+      },
+      {
+        "u": "可可黑森林",
+        "v": "好喝醇厚/回购",
+        "weight": 76.212
+      },
+      {
+        "u": "云漫可可",
+        "v": "痛点:肠胃腹泻",
+        "weight": 71.448
+      },
+      {
+        "u": "微糖/不加糖",
+        "v": "去冰/少冰",
+        "weight": 69.7
+      },
+      {
+        "u": "好喝醇厚/回购",
+        "v": "去冰/少冰",
+        "weight": 65.45
+      },
+      {
+        "u": "橙巧可可",
+        "v": "橙香/橙皮丁",
+        "weight": 63.812
+      },
+      {
+        "u": "好喝醇厚/回购",
+        "v": "痛点:甜腻糊嘴",
+        "weight": 59.169
+      },
+      {
+        "u": "云漫可可",
+        "v": "痛点:甜腻糊嘴",
+        "weight": 55.598
+      },
+      {
+        "u": "痛点:苦涩怪味",
+        "v": "橙巧可可",
+        "weight": 55.081
+      },
+      {
+        "u": "云漫可可",
+        "v": "普洱/茶底味",
+        "weight": 53.35
+      }
+    ]
+  },
+  "network_2_product_pain_bipartite_top_edges": [
+    {
+      "Source": "云漫可可",
+      "Target": "痛点:甜腻糊嘴",
+      "Type": "Undirected",
+      "Weight_ProbSum": 89.9,
+      "Hit_Count_Ge050": 61,
+      "Product_Sample_Size": 397,
+      "Pain_Rate_Within_Product_Pct": 15.37
+    },
+    {
+      "Source": "云漫可可",
+      "Target": "痛点:肠胃不适(腹泻)",
+      "Type": "Undirected",
+      "Weight_ProbSum": 79.61,
+      "Hit_Count_Ge050": 79,
+      "Product_Sample_Size": 397,
+      "Pain_Rate_Within_Product_Pct": 19.9
+    },
+    {
+      "Source": "橙巧可可",
+      "Target": "痛点:苦涩怪味(感冒灵)",
+      "Type": "Undirected",
+      "Weight_ProbSum": 75.17,
+      "Hit_Count_Ge050": 64,
+      "Product_Sample_Size": 296,
+      "Pain_Rate_Within_Product_Pct": 21.62
+    },
+    {
+      "Source": "可可黑森林",
+      "Target": "痛点:甜腻糊嘴",
+      "Type": "Undirected",
+      "Weight_ProbSum": 74.14,
+      "Hit_Count_Ge050": 46,
+      "Product_Sample_Size": 283,
+      "Pain_Rate_Within_Product_Pct": 16.25
+    },
+    {
+      "Source": "云漫可可",
+      "Target": "痛点:苦涩怪味(感冒灵)",
+      "Type": "Undirected",
+      "Weight_ProbSum": 58.18,
+      "Hit_Count_Ge050": 35,
+      "Product_Sample_Size": 397,
+      "Pain_Rate_Within_Product_Pct": 8.82
+    },
+    {
+      "Source": "萌趣趣联名周边",
+      "Target": "痛点:周边断货秒空",
+      "Type": "Undirected",
+      "Weight_ProbSum": 55.57,
+      "Hit_Count_Ge050": 55,
+      "Product_Sample_Size": 197,
+      "Pain_Rate_Within_Product_Pct": 27.92
+    },
+    {
+      "Source": "可可黑森林",
+      "Target": "痛点:价格嫌贵",
+      "Type": "Undirected",
+      "Weight_ProbSum": 51.65,
+      "Hit_Count_Ge050": 41,
+      "Product_Sample_Size": 283,
+      "Pain_Rate_Within_Product_Pct": 14.49
+    },
+    {
+      "Source": "可可黑森林",
+      "Target": "痛点:热量焦虑",
+      "Type": "Undirected",
+      "Weight_ProbSum": 50.98,
+      "Hit_Count_Ge050": 23,
+      "Product_Sample_Size": 283,
+      "Pain_Rate_Within_Product_Pct": 8.13
+    },
+    {
+      "Source": "云漫可可",
+      "Target": "痛点:热量焦虑",
+      "Type": "Undirected",
+      "Weight_ProbSum": 47.58,
+      "Hit_Count_Ge050": 11,
+      "Product_Sample_Size": 397,
+      "Pain_Rate_Within_Product_Pct": 2.77
+    },
+    {
+      "Source": "云漫可可",
+      "Target": "痛点:寡淡如水",
+      "Type": "Undirected",
+      "Weight_ProbSum": 46.96,
+      "Hit_Count_Ge050": 21,
+      "Product_Sample_Size": 397,
+      "Pain_Rate_Within_Product_Pct": 5.29
+    },
+    {
+      "Source": "橙巧可可",
+      "Target": "痛点:甜腻糊嘴",
+      "Type": "Undirected",
+      "Weight_ProbSum": 44.14,
+      "Hit_Count_Ge050": 16,
+      "Product_Sample_Size": 296,
+      "Pain_Rate_Within_Product_Pct": 5.41
+    },
+    {
+      "Source": "橙巧可可",
+      "Target": "痛点:寡淡如水",
+      "Type": "Undirected",
+      "Weight_ProbSum": 39.45,
+      "Hit_Count_Ge050": 23,
+      "Product_Sample_Size": 296,
+      "Pain_Rate_Within_Product_Pct": 7.77
+    },
+    {
+      "Source": "可可黑森林",
+      "Target": "痛点:寡淡如水",
+      "Type": "Undirected",
+      "Weight_ProbSum": 36.67,
+      "Hit_Count_Ge050": 12,
+      "Product_Sample_Size": 283,
+      "Pain_Rate_Within_Product_Pct": 4.24
+    },
+    {
+      "Source": "橙巧可可",
+      "Target": "痛点:热量焦虑",
+      "Type": "Undirected",
+      "Weight_ProbSum": 35.66,
+      "Hit_Count_Ge050": 10,
+      "Product_Sample_Size": 296,
+      "Pain_Rate_Within_Product_Pct": 3.38
+    },
+    {
+      "Source": "可可黑森林",
+      "Target": "痛点:苦涩怪味(感冒灵)",
+      "Type": "Undirected",
+      "Weight_ProbSum": 34.4,
+      "Hit_Count_Ge050": 9,
+      "Product_Sample_Size": 283,
+      "Pain_Rate_Within_Product_Pct": 3.18
+    }
+  ],
+  "network_3_user_interaction": {
+    "total_users": 1801,
+    "total_directed_edges": 2202,
+    "top_koc_by_pagerank": [
+      {
+        "Id": "60c34c19000000000100a148",
+        "Label": "雨竹吃不饱～",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 29,
+        "Out_Degree_Weighted": 24,
+        "Total_Degree_Weighted": 53,
+        "PageRank": 0.009643
+      },
+      {
+        "Id": "635fe0ab000000001802feb8",
+        "Label": "干将会玩",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 11,
+        "Out_Degree_Weighted": 3,
+        "Total_Degree_Weighted": 14,
+        "PageRank": 0.009143
+      },
+      {
+        "Id": "646cad6500000000110002d8",
+        "Label": "今天吃什么",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 11,
+        "Out_Degree_Weighted": 1,
+        "Total_Degree_Weighted": 12,
+        "PageRank": 0.008504
+      },
+      {
+        "Id": "5dd21f2b0000000001008dbb",
+        "Label": "岛屿",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 18,
+        "Out_Degree_Weighted": 1,
+        "Total_Degree_Weighted": 19,
+        "PageRank": 0.007987
+      },
+      {
+        "Id": "5b6ab3f892fff60001cc80bf",
+        "Label": "ngfbfgbgf（奶茶严父版）",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 15,
+        "Out_Degree_Weighted": 5,
+        "Total_Degree_Weighted": 20,
+        "PageRank": 0.007712
+      },
+      {
+        "Id": "6481681b0000000011001abb",
+        "Label": "控糖金的卷",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 13,
+        "Out_Degree_Weighted": 6,
+        "Total_Degree_Weighted": 19,
+        "PageRank": 0.007678
+      },
+      {
+        "Id": "69b68b0b000000003201a47b",
+        "Label": "WoWo",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 16,
+        "Out_Degree_Weighted": 3,
+        "Total_Degree_Weighted": 19,
+        "PageRank": 0.00747
+      },
+      {
+        "Id": "61b9509e000000001000ead0",
+        "Label": "momokaka",
+        "Role": "NoteAuthor_KOC",
+        "In_Degree_Weighted": 13,
+        "Out_Degree_Weighted": 7,
+        "Total_Degree_Weighted": 20,
+        "PageRank": 0.00746
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "input_precleaned_ugc_notes": 779,
+  "kept_authentic_ugc_notes": 403,
+  "high_confidence_authentic_notes": 323,
+  "rejected_by_jev_total": 376,
+  "rejected_by_jev_breakdown": {
+    "JEV_剔除_隐蔽软广与AI_Slop水文": 191,
+    "JEV_剔除_非可可或他牌无关帖": 94,
+    "JEV_剔除_纯图片无正文缺乏判断信息": 60,
+    "JEV_剔除_隐蔽领券代下与周边交易帖": 31
+  },
+  "driver_distribution_in_clean_ugc": {
+    "taste_driven": 287,
+    "ip_driven": 50,
+    "promo_driven": 36,
+    "dual_driven": 30
+  },
+  "post_type_distribution_in_clean_ugc": {
+    "multi_review": 161,
+    "single_review": 135,
+    "merch_show": 44,
+    "complaint": 42,
+    "discuss_ask": 21
+  },
+  "main_product_distribution_in_clean_ugc": {
+    "all_series": 186,
+    "yunman": 78,
+    "heisenlin": 61,
+    "chengqiao": 58,
+    "merch_only": 18,
+    "gelato_cake": 2
+  },
+  "mean_sentiment_score_0_to_4": 2.468,
+  "mean_info_sufficiency_0_to_2": 1.553,
+  "total_cost_usd": 0.0742
+}

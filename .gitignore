@@ -12,6 +12,11 @@ browser_user_data/
 *.jpg
 *.jpeg
 
+# Explicitly allow high-resolution analysis figures
+!04_gephi/*.png
+!05_weka/*.png
+!06_tableau/*.png
+
 # Python environment & cache
 __pycache__/
 *.py[cod]

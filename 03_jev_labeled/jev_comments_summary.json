@@ -1,0 +1,44 @@
+{
+  "input_precleaned_consumer_comments": 5009,
+  "cascaded_out_from_rejected_notes": 2487,
+  "evaluated_by_jev": 2522,
+  "kept_valid_opinion_comments": 2023,
+  "high_confidence_valid_comments": 1676,
+  "rejected_by_jev_direct": 499,
+  "rejected_breakdown_all": {
+    "JEV_级联剔除_所属笔记为软广或无关帖": 2487,
+    "JEV_剔除_无实质评价语义闲聊": 407,
+    "JEV_剔除_评论区交易拼单或AI水军刷评": 69,
+    "JEV_剔除_结合上下文仍信息不足无法判断": 12,
+    "JEV_剔除_仅讨论他牌或旧单品": 11
+  },
+  "product_distribution": {
+    "series_general": 806,
+    "yunman": 397,
+    "chengqiao": 296,
+    "heisenlin": 283,
+    "merch_pack": 197,
+    "other_drink": 44
+  },
+  "motivation_distribution": {
+    "taste": 1357,
+    "unspecified": 271,
+    "ip_merch": 264,
+    "promo_price": 131
+  },
+  "mean_sentiment_score_0_to_4": 1.969,
+  "mean_repurchase_score_0_to_2": 1.085,
+  "mean_info_sufficiency_0_to_2": 1.473,
+  "pain_point_hits_prob_ge_050": {
+    "p_sweet_greasy": 226,
+    "p_bitter_weird": 141,
+    "p_bland_watery": 71,
+    "p_insomnia": 44,
+    "p_stomach": 141,
+    "p_calorie": 101,
+    "p_price": 88,
+    "p_merch_scarce": 66,
+    "p_service_bad": 84
+  },
+  "total_cost_usd": 0.2431
+}
