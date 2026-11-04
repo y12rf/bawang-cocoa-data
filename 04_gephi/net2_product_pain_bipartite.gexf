@@ -23,8 +23,8 @@
           <attvalue for="5" value="397" />
         </attvalues>
         <viz:size value="42.00" />
-        <viz:color r="29" g="78" b="216" a="0.92" />
-        <viz:position x="-403.00" y="468.00" z="0.0" />
+        <viz:color r="27" g="73" b="101" a="0.92" />
+        <viz:position x="-390.00" y="468.00" z="0.0" />
       </node>
       <node id="橙巧可可" label="橙巧可可">
         <attvalues>
@@ -36,8 +36,8 @@
           <attvalue for="5" value="296" />
         </attvalues>
         <viz:size value="42.00" />
-        <viz:color r="29" g="78" b="216" a="0.92" />
-        <viz:position x="-403.00" y="156.00" z="0.0" />
+        <viz:color r="27" g="73" b="101" a="0.92" />
+        <viz:position x="-390.00" y="156.00" z="0.0" />
       </node>
       <node id="可可黑森林" label="可可黑森林">
         <attvalues>
@@ -49,8 +49,8 @@
           <attvalue for="5" value="283" />
         </attvalues>
         <viz:size value="42.00" />
-        <viz:color r="29" g="78" b="216" a="0.92" />
-        <viz:position x="-403.00" y="-156.00" z="0.0" />
+        <viz:color r="27" g="73" b="101" a="0.92" />
+        <viz:position x="-390.00" y="-156.00" z="0.0" />
       </node>
       <node id="萌趣趣联名周边" label="萌趣趣联名周边">
         <attvalues>
@@ -62,8 +62,8 @@
           <attvalue for="5" value="197" />
         </attvalues>
         <viz:size value="42.00" />
-        <viz:color r="29" g="78" b="216" a="0.92" />
-        <viz:position x="-403.00" y="-468.00" z="0.0" />
+        <viz:color r="27" g="73" b="101" a="0.92" />
+        <viz:position x="-390.00" y="-468.00" z="0.0" />
       </node>
       <node id="痛点:甜腻糊嘴" label="痛点:甜腻糊嘴">
         <attvalues>
@@ -75,8 +75,8 @@
           <attvalue for="5" value="226" />
         </attvalues>
         <viz:size value="46.60" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="572.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="572.00" z="0.0" />
       </node>
       <node id="痛点:苦涩怪味(感冒灵)" label="痛点:苦涩怪味(感冒灵)">
         <attvalues>
@@ -88,8 +88,8 @@
           <attvalue for="5" value="141" />
         </attvalues>
         <viz:size value="38.10" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="429.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="429.00" z="0.0" />
       </node>
       <node id="痛点:肠胃不适(腹泻)" label="痛点:肠胃不适(腹泻)">
         <attvalues>
@@ -101,8 +101,8 @@
           <attvalue for="5" value="141" />
         </attvalues>
         <viz:size value="38.10" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="0.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="0.00" z="0.0" />
       </node>
       <node id="痛点:热量焦虑" label="痛点:热量焦虑">
         <attvalues>
@@ -114,8 +114,8 @@
           <attvalue for="5" value="101" />
         </attvalues>
         <viz:size value="34.10" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="286.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="286.00" z="0.0" />
       </node>
       <node id="痛点:价格嫌贵" label="痛点:价格嫌贵">
         <attvalues>
@@ -127,8 +127,8 @@
           <attvalue for="5" value="88" />
         </attvalues>
         <viz:size value="32.80" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="-143.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="-143.00" z="0.0" />
       </node>
       <node id="痛点:门店服务差" label="痛点:门店服务差">
         <attvalues>
@@ -140,8 +140,8 @@
           <attvalue for="5" value="84" />
         </attvalues>
         <viz:size value="32.40" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="-286.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="-286.00" z="0.0" />
       </node>
       <node id="痛点:寡淡如水" label="痛点:寡淡如水">
         <attvalues>
@@ -153,8 +153,8 @@
           <attvalue for="5" value="71" />
         </attvalues>
         <viz:size value="31.10" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="143.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="143.00" z="0.0" />
       </node>
       <node id="痛点:周边断货秒空" label="痛点:周边断货秒空">
         <attvalues>
@@ -166,8 +166,8 @@
           <attvalue for="5" value="66" />
         </attvalues>
         <viz:size value="30.60" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="-429.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="-429.00" z="0.0" />
       </node>
       <node id="痛点:咖啡因失眠心悸" label="痛点:咖啡因失眠心悸">
         <attvalues>
@@ -179,8 +179,8 @@
           <attvalue for="5" value="44" />
         </attvalues>
         <viz:size value="28.40" />
-        <viz:color r="220" g="38" b="38" a="0.92" />
-        <viz:position x="312.00" y="-572.00" z="0.0" />
+        <viz:color r="178" g="58" b="58" a="0.92" />
+        <viz:position x="299.00" y="-572.00" z="0.0" />
       </node>
     </nodes>
     <edges>

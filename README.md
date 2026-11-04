@@ -73,7 +73,8 @@
 │   ├── build_weka_models.py                 # ARFF 生成与交叉验证评估脚本
 │   ├── comments_churn_risk_prediction.arff  # 评论负面流失风险数据集 (N=2,023)
 │   ├── notes_virality_prediction.arff       # 笔记高互动预测数据集 (N=403)
-│   ├── fig3_weka_churn_model_evaluation.png # 特征权重与分类器评估对比图
+│   ├── fig3a_weka_pain_feature_importance.png # 九大痛点预测贡献度排行图
+│   ├── fig3b_weka_classifiers_comparison.png  # 四大分类器 10 折交叉验证对比图
 │   └── weka_modeling_summary.json           # 10 折交叉验证指标与决策树规则
 │
 └── 06_tableau/                              # 第四阶段：多维数据可视化 (Tableau)
@@ -84,8 +85,12 @@
     ├── tableau_daily_trend.csv              # 每日声量与正负面比例时间序列
     ├── tableau_notes_driver_posttype.csv    # 笔记驱动因素与体裁互动表
     ├── tableau_province_geo.csv             # 各省评论量与主要痛点分布表
-    ├── fig4_tableau_pain_quadrant_and_heatmap.png # 痛点四象限与热力图
-    ├── fig5_tableau_multidim_dashboard.png  # 多维统计看板图
+    ├── fig4a_tableau_pain_priority_quadrant.png # 痛点四象限矩阵图
+    ├── fig4b_tableau_product_pain_heatmap.png   # 单品 × 痛点发生率热力图
+    ├── fig5a_tableau_driver_distribution.png    # 消费驱动因素分布图
+    ├── fig5b_tableau_daily_trend.png            # 每日声量与口碑趋势图
+    ├── fig5c_tableau_posttype_virality.png      # 内容体裁高互动率对比图
+    ├── fig5d_tableau_province_geo.png           # Top 12 省份区域分布图
     └── tableau_insights_summary.json        # 统计摘要
 ```
 

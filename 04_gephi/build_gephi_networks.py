@@ -1,12 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-第三阶段：Gephi 社会网络分析构建与专业级可视化渲染脚本 (build_gephi_networks.py)
-运行环境：.venv/Scripts/python.exe
+第三阶段：Gephi 社会网络分析构建与学术级可视化脚本 (build_gephi_networks.py)
+字体：Noto Serif SC (思源宋体)
 输出目录：04_gephi/
-生成三套核心网络（均包含 Gephi 0.10.1 标准 Nodes/Edges CSV + 预计算好布局坐标/大小/配色的 .gexf + 300DPI 出版级高清网络图）：
-  1. net1_pain_semantic_cooccurrence : 消费者痛点×产品×高频语义概念共现网络（Modularity 社区发现 + 中介中心性）
-  2. net2_product_pain_bipartite     : 三款可可单品 × 九大核心痛点加权二部网络（Jev 连续概率加权画像）
-  3. net3_user_interaction_network   : 评论区核心高活跃用户与博主互动有向网络（PageRank & In-Degree KOC 识别）
 """
 import itertools
 import json
@@ -18,38 +14,61 @@ from collections import Counter
 from pathlib import Path
 
 import matplotlib
+import matplotlib.font_manager as fm
 import matplotlib.patheffects as patheffects
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, Polygon
 import networkx as nx
 import numpy as np
 import pandas as pd
+from scipy.spatial import ConvexHull
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 os.chdir(ROOT_DIR)
 
-matplotlib.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DengXian"]
-matplotlib.rcParams["axes.unicode_minus"] = False
+def setup_noto_serif_sc():
+    os.makedirs("tmp/fonts", exist_ok=True)
+    reg_p, bold_p = "tmp/fonts/NotoSerifSC-Regular.ttf", "tmp/fonts/NotoSerifSC-Bold.ttf"
+    if not (os.path.exists(reg_p) and os.path.exists(bold_p)):
+        from fontTools.ttLib import TTFont
+        from fontTools.varLib.instancer import instantiateVariableFont
+        vf = TTFont("C:/Windows/Fonts/NotoSerifSC-VF.ttf")
+        for w, sname, fp in [(500, "Regular", reg_p), (700, "Bold", bold_p)]:
+            inst = instantiateVariableFont(vf, {"wght": w})
+            inst["OS/2"].usWeightClass = 400 if w == 500 else 700
+            inst["OS/2"].fsSelection = (inst["OS/2"].fsSelection & ~0x21) | (0x20 if w == 700 else 0x40)
+            inst["head"].macStyle = 1 if w == 700 else 0
+            for rec in inst["name"].names:
+                if rec.nameID in (1, 16):
+                    rec.string = "Noto Serif SC Static".encode(rec.getEncoding())
+                elif rec.nameID in (2, 17):
+                    rec.string = sname.encode(rec.getEncoding())
+            inst.save(fp)
+    fm.fontManager.addfont(reg_p)
+    fm.fontManager.addfont(bold_p)
+    matplotlib.rcParams["font.family"] = "Noto Serif SC Static"
+    matplotlib.rcParams["axes.unicode_minus"] = False
+
+setup_noto_serif_sc()
 
 OUT_DIR = "04_gephi"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
 PALETTE_HEX = {
-    "Product": "#1D4ED8",      # 皇家深蓝：核心单品
-    "PainPoint": "#DC2626",    # 警示绯红：Jev 9大核心痛点
-    "SellingPoint": "#059669", # 翡翠森林绿：核心爽点/好评特征
-    "SpecFlavor": "#D97706",   # 琥珀暖橙：点单甜度/冰度/配料特征
-    "Symptom": "#7C3AED",      # 紫罗兰：具象体感/槽点黑话（39感冒灵/拉肚子等）
-    "Competitor": "#475569",   # 岩灰蓝：对标竞品/参照物
+    "Product": "#1B4965",      # 深海黛蓝：核心单品
+    "PainPoint": "#B23A3A",    # 学术朱砂红：Jev 9大核心痛点
+    "SellingPoint": "#2D6A4F", # 松石墨绿：正向卖点与IP周边
+    "SpecFlavor": "#C87D28",   # 赭石琥珀：点单甜度/冰度/配料特征
+    "Symptom": "#6C4B82",      # 暮山紫：具象负面体感/梗
+    "Competitor": "#5C677D",   # 铁灰蓝：对标竞品
 }
 
-COMM_PALETTE = [
-    "#E11D48",
-    "#2563EB",
-    "#059669",
-    "#D97706",
-    "#7C3AED",
-    "#0891B2",
+COMM_HULL_COLORS = [
+    ("#B23A3A", "簇 I：甜腻/高热量/奶盖与竞品对比簇"),
+    ("#C87D28", "簇 II：橙巧可可 × 39感冒灵苦涩怪味簇"),
+    ("#2D6A4F", "簇 III：萌趣趣联名周边 × 门店断货核销簇"),
+    ("#1B4965", "簇 IV：云漫可可 × 普洱茶底腹泻失眠簇"),
 ]
 
 
@@ -58,44 +77,51 @@ def hex_to_rgb(h: str):
     return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
 
 
-def relax_positions(pos: dict, min_dist: float = 0.22, iterations: int = 120) -> dict:
-    """防重叠碰撞松弛算法：保证任意两个节点在画布上有充足间距，文字绝不挤成一团"""
-    nodes = list(pos.keys())
-    coords = np.array([pos[n] for n in nodes], dtype=float)
-    # 中心化并归一化到 [-0.85, 0.85]
-    coords -= coords.mean(axis=0)
-    max_abs = np.max(np.abs(coords))
-    if max_abs > 0:
-        coords = coords / max_abs * 0.82
+def community_clustered_layout(G: nx.Graph, comms: list) -> dict:
+    comm_centers = [
+        (-0.42, -0.22),
+        (0.50, 0.34),
+        (0.48, -0.42),
+        (-0.38, 0.46),
+    ]
+    pos = {}
+    for cid, cset in enumerate(comms):
+        subG = G.subgraph(cset)
+        cx, cy = comm_centers[cid % len(comm_centers)]
+        sub_pos = nx.kamada_kawai_layout(subG) if len(subG) > 2 else nx.spring_layout(subG, seed=42)
+        coords = np.array([sub_pos[n] for n in subG.nodes()], dtype=float)
+        coords -= coords.mean(axis=0)
+        max_r = np.max(np.linalg.norm(coords, axis=1)) if len(coords) > 1 else 1.0
+        radius = 0.34 if len(subG) >= 8 else 0.23
+        if max_r > 0:
+            coords = coords / max_r * radius
+        for idx, n in enumerate(subG.nodes()):
+            pos[n] = np.array([cx + coords[idx, 0], cy + coords[idx, 1]])
 
-    for _ in range(iterations):
-        moved = False
+    nodes = list(G.nodes())
+    coords = np.array([pos[n] for n in nodes], dtype=float)
+    min_dist = 0.21
+    for _ in range(160):
         for i in range(len(nodes)):
             for j in range(i + 1, len(nodes)):
                 diff = coords[i] - coords[j]
                 dist = np.linalg.norm(diff)
                 if dist < min_dist:
-                    moved = True
                     if dist < 1e-5:
                         diff = np.random.uniform(-0.01, 0.01, size=2)
                         dist = np.linalg.norm(diff)
-                    push = (min_dist - dist) * 0.52 * (diff / dist)
+                    push = (min_dist - dist) * 0.55 * (diff / dist)
                     coords[i] += push
                     coords[j] -= push
-        # 温和向心约束防飞出边界
-        coords *= 0.992
-        if not moved:
-            break
 
     coords -= coords.mean(axis=0)
     max_abs = np.max(np.abs(coords))
     if max_abs > 0:
-        coords = coords / max_abs * 0.86
+        coords = coords / max_abs * 0.82
     return {nodes[i]: (float(coords[i, 0]), float(coords[i, 1])) for i in range(len(nodes))}
 
 
 def export_styled_gexf(G: nx.Graph, pos: dict, out_path: str, directed: bool = False):
-    """导出带 Gephi 0.10.1 完整 viz:color, viz:size, viz:position 命名空间的 .gexf 文件"""
     root = ET.Element(
         "gexf",
         {
@@ -133,7 +159,7 @@ def export_styled_gexf(G: nx.Graph, pos: dict, out_path: str, directed: bool = F
                 ET.SubElement(attvalues, "attvalue", {"for": str(idx), "value": str(data[k])})
         sz = float(data.get("viz_size", 20.0))
         ET.SubElement(n_el, "viz:size", {"value": f"{sz:.2f}"})
-        r, g, b = hex_to_rgb(data.get("color", "#2563EB"))
+        r, g, b = hex_to_rgb(data.get("color", "#1B4965"))
         ET.SubElement(n_el, "viz:color", {"r": str(r), "g": str(g), "b": str(b), "a": "0.92"})
         x, y = pos.get(n, (0.0, 0.0))
         ET.SubElement(
@@ -161,7 +187,21 @@ def export_styled_gexf(G: nx.Graph, pos: dict, out_path: str, directed: bool = F
     tree.write(out_path, encoding="utf-8", xml_declaration=True)
 
 
-# 网络 1：消费者痛点 × 产品 × 具象概念共现网络 (Pain & Semantic Co-occurrence Network)
+def draw_curved_edge(ax, p1, p2, color, lw, alpha, rad=0.18, zorder=1):
+    patch = FancyArrowPatch(
+        posA=p1,
+        posB=p2,
+        arrowstyle="-",
+        connectionstyle=f"arc3,rad={rad}",
+        color=color,
+        linewidth=lw,
+        alpha=alpha,
+        zorder=zorder,
+        capstyle="round",
+    )
+    ax.add_patch(patch)
+
+
 def build_network_1(comm_df: pd.DataFrame):
     pain_map = {
         "p_sweet_greasy_prob": ("痛点:甜腻糊嘴", "PainPoint"),
@@ -258,8 +298,8 @@ def build_network_1(comm_df: pd.DataFrame):
         G.nodes[n]["weighted_degree"] = round(float(w_deg[n]), 2)
         G.nodes[n]["betweenness"] = round(float(bet_cent[n]), 4)
         G.nodes[n]["pagerank"] = round(float(pr_cent[n]), 4)
-        G.nodes[n]["viz_size"] = round(18.0 + 38.0 * math.sqrt(w_deg[n] / max_wdeg), 2)
-        G.nodes[n]["color"] = PALETTE_HEX.get(cat, COMM_PALETTE[cid % len(COMM_PALETTE)])
+        G.nodes[n]["viz_size"] = round(18.0 + 36.0 * math.sqrt(w_deg[n] / max_wdeg), 2)
+        G.nodes[n]["color"] = PALETTE_HEX.get(cat, "#1B4965")
 
     nodes_rows = [
         {
@@ -287,55 +327,110 @@ def build_network_1(comm_df: pd.DataFrame):
         os.path.join(OUT_DIR, "net1_cooccurrence_edges.csv"), index=False, encoding="utf-8-sig"
     )
 
-    # 先用 Kamada-Kawai 获取拓扑均衡初始解，再经防重叠碰撞松弛算法拉开所有节点间距
-    raw_pos = nx.kamada_kawai_layout(G, weight=None)
-    pos = relax_positions(raw_pos, min_dist=0.25, iterations=180)
+    pos = community_clustered_layout(G, comms)
     export_styled_gexf(G, pos, os.path.join(OUT_DIR, "net1_pain_semantic_cooccurrence.gexf"), directed=False)
 
-    fig, ax = plt.subplots(figsize=(15.5, 11.5), dpi=300)
-    fig.patch.set_facecolor("#F8FAFC")
-    ax.set_facecolor("#F8FAFC")
+    fig, ax = plt.subplots(figsize=(14.5, 11.2), dpi=300)
+    fig.patch.set_facecolor("#FCFBF9")
+    ax.set_facecolor("#FCFBF9")
+
+    for cid, cset in enumerate(comms):
+        pts = np.array([pos[n] for n in cset], dtype=float)
+        hull_col, hull_label = COMM_HULL_COLORS[cid % len(COMM_HULL_COLORS)]
+        if len(pts) >= 3:
+            center = pts.mean(axis=0)
+            expanded = []
+            for p in pts:
+                for angle in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+                    expanded.append(p + np.array([math.cos(angle), math.sin(angle)]) * 0.115)
+            expanded = np.array(expanded)
+            hull = ConvexHull(expanded)
+            poly = Polygon(
+                expanded[hull.vertices],
+                closed=True,
+                facecolor=hull_col,
+                edgecolor="none",
+                alpha=0.065,
+                zorder=0,
+            )
+            ax.add_patch(poly)
+            poly_border = Polygon(
+                expanded[hull.vertices],
+                closed=True,
+                facecolor="none",
+                edgecolor=hull_col,
+                alpha=0.35,
+                linewidth=1.3,
+                linestyle="--",
+                zorder=0,
+            )
+            ax.add_patch(poly_border)
+            if cid in (0, 2):
+                hy = np.min(expanded[hull.vertices, 1]) - 0.042
+            else:
+                hy = np.max(expanded[hull.vertices, 1]) + 0.042
+            ax.text(
+                center[0],
+                hy,
+                hull_label,
+                fontsize=10.2,
+                fontweight="bold",
+                color=hull_col,
+                ha="center",
+                va="center",
+                zorder=2,
+            )
 
     edges_sorted = sorted(G.edges(data=True), key=lambda x: x[2]["weight"])
     max_ew = max(d["weight"] for _, _, d in edges_sorted) if edges_sorted else 1.0
     for u, v, d in edges_sorted:
         w_ratio = d["weight"] / max_ew
-        if w_ratio < 0.08:
+        if w_ratio < 0.09:
             continue
-        x1, y1 = pos[u]
-        x2, y2 = pos[v]
+        p1 = pos[u]
+        p2 = pos[v]
+        same_comm = G.nodes[u]["community"] == G.nodes[v]["community"]
         is_pain_edge = G.nodes[u]["category"] == "PainPoint" or G.nodes[v]["category"] == "PainPoint"
-        ecolor = "#EF4444" if is_pain_edge and w_ratio > 0.28 else "#94A3B8"
-        alpha = min(0.14 + 0.65 * (w_ratio ** 0.8), 0.82)
-        lw = 0.8 + 6.2 * (w_ratio ** 0.85)
-        ax.plot([x1, x2], [y1, y2], color=ecolor, alpha=alpha, linewidth=lw, zorder=1, solid_capstyle="round")
+        if is_pain_edge and w_ratio > 0.25:
+            ecolor = "#B23A3A"
+            alpha = min(0.22 + 0.62 * (w_ratio ** 0.8), 0.82)
+        elif same_comm:
+            ecolor = "#64748B"
+            alpha = min(0.16 + 0.50 * (w_ratio ** 0.8), 0.68)
+        else:
+            ecolor = "#94A3B8"
+            alpha = min(0.10 + 0.38 * (w_ratio ** 0.8), 0.48)
+        lw = 0.7 + 5.6 * (w_ratio ** 0.88)
+        rad = 0.16 if (hash(u + v) % 2 == 0) else -0.16
+        draw_curved_edge(ax, p1, p2, color=ecolor, lw=lw, alpha=alpha, rad=rad, zorder=1)
 
     for n, d in G.nodes(data=True):
         x, y = pos[n]
-        sz = (d["viz_size"] ** 1.82) * 1.15
+        sz = (d["viz_size"] ** 1.80) * 1.12
+        ax.scatter([x], [y], s=sz * 1.32, c=d["color"], alpha=0.18, edgecolors="none", zorder=3)
         ax.scatter(
             [x],
             [y],
             s=sz,
             c=d["color"],
-            edgecolors="#FFFFFF",
-            linewidths=2.4,
+            edgecolors="#FCFBF9",
+            linewidths=2.2,
             alpha=0.96,
-            zorder=3,
+            zorder=4,
         )
-        fsize = 9.8 + 4.0 * (d["viz_size"] - 18.0) / 38.0
+        fsize = 9.8 + 3.8 * (d["viz_size"] - 18.0) / 36.0
         txt_el = ax.text(
             x,
             y,
             n,
             fontsize=fsize,
             fontweight="bold",
-            color="#0F172A",
+            color="#1E293B",
             ha="center",
             va="center",
-            zorder=4,
+            zorder=5,
         )
-        txt_el.set_path_effects([patheffects.withStroke(linewidth=3.5, foreground="#FFFFFF")])
+        txt_el.set_path_effects([patheffects.withStroke(linewidth=3.4, foreground="#FCFBF9")])
 
     legend_labels = [
         ("核心单品 (Product)", PALETTE_HEX["Product"]),
@@ -346,9 +441,8 @@ def build_network_1(comm_df: pd.DataFrame):
         ("竞品参照物 (Competitor)", PALETTE_HEX["Competitor"]),
     ]
     for lbl, col in legend_labels:
-        ax.scatter([], [], c=col, s=150, label=lbl, edgecolors="#FFFFFF", linewidths=1.5)
+        ax.scatter([], [], c=col, s=140, label=lbl, edgecolors="#FCFBF9", linewidths=1.5)
 
-    # 图例置于底部画布外侧，彻底杜绝遮挡任何左上角节点！
     ax.legend(
         loc="upper center",
         bbox_to_anchor=(0.5, -0.01),
@@ -356,23 +450,22 @@ def build_network_1(comm_df: pd.DataFrame):
         frameon=True,
         facecolor="#FFFFFF",
         edgecolor="#CBD5E1",
-        fontsize=10.5,
-        title="节点语义类型 (Node Category) —— 连线粗细代表共现概率强度，红线代表高显著度痛点关联",
-        title_fontsize=11,
+        fontsize=10.2,
+        title="节点类别图例（节点大小 = 加权度中心性；弧线粗细 = 共现概率强度；虚线框 = Modularity 社区聚类）",
+        title_fontsize=10.5,
     )
 
-    ax.set_xlim(-1.05, 1.05)
-    ax.set_ylim(-1.02, 1.02)
+    ax.set_xlim(-1.08, 1.08)
+    ax.set_ylim(-1.05, 1.05)
     ax.set_title(
-        f"霸王茶姬可可系列：消费者痛点与高频语义共现网络 (Gephi Force-Directed Layout)\n"
-        f"基于 Jev System One 决策模型概率加权 | 节点数 N={G.number_of_nodes()}, 关系边 E={G.number_of_edges()}, 模块度 Q={mod_score:.3f} (四大语义簇)",
+        f"霸王茶姬可可系列：消费者痛点与高频语义共现网络\n"
+        f"基于 Jev 决策模型概率加权与模块度社区发现 (N={G.number_of_nodes()}, E={G.number_of_edges()}, Modularity Q={mod_score:.3f})",
         fontsize=14.5,
         fontweight="bold",
         color="#0F172A",
         pad=14,
     )
     ax.axis("off")
-    plt.tight_layout()
     plt.savefig(os.path.join(OUT_DIR, "fig1_gephi_cooccurrence_network.png"), dpi=300, bbox_inches="tight")
     plt.close()
 
@@ -391,7 +484,6 @@ def build_network_1(comm_df: pd.DataFrame):
     }
 
 
-# 网络 2：三款单品 × 九大痛点加权二部网络 (Product × Pain Point Bipartite Network)
 def build_network_2(comm_df: pd.DataFrame):
     products = {
         "yunman": "云漫可可",
@@ -423,7 +515,7 @@ def build_network_2(comm_df: pd.DataFrame):
             community=0,
             mentions=cnt,
             viz_size=42.0,
-            color="#1D4ED8",
+            color="#1B4965",
         )
 
     for col, pain_name in pains.items():
@@ -435,7 +527,7 @@ def build_network_2(comm_df: pd.DataFrame):
             community=1,
             mentions=hits,
             viz_size=24.0 + hits * 0.10,
-            color="#DC2626",
+            color="#B23A3A",
         )
 
     bipartite_rows = []
@@ -479,10 +571,10 @@ def build_network_2(comm_df: pd.DataFrame):
 
     for i, p in enumerate(prod_list):
         y = 0.72 - i * (1.44 / max(len(prod_list) - 1, 1))
-        pos[p] = (-0.62, y)
+        pos[p] = (-0.60, y)
     for j, pn in enumerate(pain_list):
         y = 0.88 - j * (1.76 / max(len(pain_list) - 1, 1))
-        pos[pn] = (0.48, y)
+        pos[pn] = (0.46, y)
 
     export_styled_gexf(B, pos, os.path.join(OUT_DIR, "net2_product_pain_bipartite.gexf"), directed=False)
 
@@ -503,25 +595,26 @@ def build_network_2(comm_df: pd.DataFrame):
     nodes_b_df.to_csv(os.path.join(OUT_DIR, "net2_bipartite_nodes.csv"), index=False, encoding="utf-8-sig")
     edges_b_df.to_csv(os.path.join(OUT_DIR, "net2_bipartite_edges.csv"), index=False, encoding="utf-8-sig")
 
-    fig, ax = plt.subplots(figsize=(14.5, 9.8), dpi=300)
-    fig.patch.set_facecolor("#F8FAFC")
-    ax.set_facecolor("#F8FAFC")
+    fig, ax = plt.subplots(figsize=(14.2, 9.6), dpi=300)
+    fig.patch.set_facecolor("#FCFBF9")
+    ax.set_facecolor("#FCFBF9")
 
     prod_colors = {
-        "云漫可可": "#2563EB",
-        "橙巧可可": "#EA580C",
-        "可可黑森林": "#059669",
-        "萌趣趣联名周边": "#9333EA",
+        "云漫可可": "#1B4965",
+        "橙巧可可": "#C86D28",
+        "可可黑森林": "#2D6A4F",
+        "萌趣趣联名周边": "#6C4B82",
     }
-    # 为不同来源产品设置不同的插值锚点 t，使边标签沿连线错落排布，绝不在中点撞车！
     prod_t_offset = {
-        "云漫可可": 0.30,
-        "橙巧可可": 0.46,
+        "云漫可可": 0.28,
+        "橙巧可可": 0.44,
         "可可黑森林": 0.62,
         "萌趣趣联名周边": 0.42,
     }
 
     max_w = max(r["Weight_ProbSum"] for r in bipartite_rows) if bipartite_rows else 1.0
+    t_lin = np.linspace(0.0, 1.0, 80)
+
     for r in sorted(bipartite_rows, key=lambda x: x["Weight_ProbSum"]):
         u, v, w, rate = r["Source"], r["Target"], r["Weight_ProbSum"], r["Pain_Rate_Within_Product_Pct"]
         if w < 3.0:
@@ -530,19 +623,24 @@ def build_network_2(comm_df: pd.DataFrame):
         x2, y2 = pos[v]
         ratio = w / max_w
         col = prod_colors.get(u, "#64748B")
+
+        xs = x1 + (x2 - x1) * t_lin
+        s_t = 3 * (t_lin ** 2) - 2 * (t_lin ** 3)
+        ys = y1 + (y2 - y1) * s_t
+
         ax.plot(
-            [x1, x2],
-            [y1, y2],
+            xs,
+            ys,
             color=col,
-            alpha=0.16 + 0.68 * (ratio ** 0.75),
-            linewidth=1.0 + 8.8 * ratio,
+            alpha=0.14 + 0.66 * (ratio ** 0.78),
+            linewidth=0.9 + 8.2 * ratio,
             zorder=1,
             solid_capstyle="round",
         )
         if rate >= 7.5:
-            t_pos = prod_t_offset.get(u, 0.45)
-            mx = x1 * (1 - t_pos) + x2 * t_pos
-            my = y1 * (1 - t_pos) + y2 * t_pos
+            tp = prod_t_offset.get(u, 0.45)
+            mx = x1 + (x2 - x1) * tp
+            my = y1 + (y2 - y1) * (3 * tp ** 2 - 2 * tp ** 3)
             ax.text(
                 mx,
                 my,
@@ -553,19 +651,20 @@ def build_network_2(comm_df: pd.DataFrame):
                 ha="center",
                 va="center",
                 zorder=3,
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="#FFFFFF", edgecolor=col, linewidth=1.0, alpha=0.92),
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="#FCFBF9", edgecolor=col, linewidth=1.0, alpha=0.94),
             )
 
     for p in prod_list:
         x, y = pos[p]
         cnt = B.nodes[p]["mentions"]
-        col = prod_colors.get(p, "#1D4ED8")
-        ax.scatter([x], [y], s=1450, c=col, edgecolors="#FFFFFF", linewidths=2.6, zorder=4)
+        col = prod_colors.get(p, "#1B4965")
+        ax.scatter([x], [y], s=1850, c=col, alpha=0.18, edgecolors="none", zorder=3)
+        ax.scatter([x], [y], s=1350, c=col, edgecolors="#FCFBF9", linewidths=2.5, zorder=4)
         ax.text(
             x - 0.08,
             y,
             f"{p}\n(N={cnt}条)",
-            fontsize=12,
+            fontsize=11.8,
             fontweight="bold",
             color="#0F172A",
             ha="right",
@@ -577,13 +676,14 @@ def build_network_2(comm_df: pd.DataFrame):
         x, y = pos[pn]
         hits = B.nodes[pn]["mentions"]
         wdeg = B.nodes[pn]["weighted_degree"]
-        sz = 360 + wdeg * 8.5
-        ax.scatter([x], [y], s=sz, c="#DC2626", edgecolors="#FFFFFF", linewidths=2.3, zorder=4)
+        sz = 340 + wdeg * 8.0
+        ax.scatter([x], [y], s=sz * 1.3, c="#B23A3A", alpha=0.16, edgecolors="none", zorder=3)
+        ax.scatter([x], [y], s=sz, c="#B23A3A", edgecolors="#FCFBF9", linewidths=2.2, zorder=4)
         ax.text(
             x + 0.07,
             y,
-            f"{pn}  [全盘命中 {hits} 次 | 图中单品概率和 {wdeg:.1f}]",
-            fontsize=10.8,
+            f"{pn}  [全盘命中 {hits} 次 | 单品概率和 {wdeg:.1f}]",
+            fontsize=10.6,
             fontweight="bold",
             color="#0F172A",
             ha="left",
@@ -591,25 +691,23 @@ def build_network_2(comm_df: pd.DataFrame):
             zorder=5,
         )
 
-    ax.set_xlim(-1.12, 1.38)
+    ax.set_xlim(-1.10, 1.36)
     ax.set_ylim(-1.05, 1.05)
     ax.set_title(
         "霸王茶姬可可系列：单品 × 九大深层痛点加权二部网络 (Bipartite Network)\n"
-        "左侧为产品/周边节点，右侧为 Jev Noul 痛点节点 | 连线粗细代表痛点概率累积权重，白底标签为单品内痛点发生率",
+        "左侧为单品/周边节点，右侧为 Jev Noul 痛点节点（曲线粗细 = 痛点概率累积权重；标签数字 = 单品内痛点发生率）",
         fontsize=13.5,
         fontweight="bold",
         color="#0F172A",
         pad=14,
     )
     ax.axis("off")
-    plt.tight_layout()
     plt.savefig(os.path.join(OUT_DIR, "fig2_gephi_product_pain_bipartite.png"), dpi=300, bbox_inches="tight")
     plt.close()
 
     return edges_b_df.head(15).to_dict(orient="records")
 
 
-# 网络 3：小红书用户与博主评论互动有向网络 (User Interaction & KOC Network)
 def build_network_3(comm_df: pd.DataFrame, author_df: pd.DataFrame, notes_df: pd.DataFrame):
     valid_nids = set(notes_df["笔记ID"])
     all_c = pd.concat(
@@ -674,7 +772,7 @@ def build_network_3(comm_df: pd.DataFrame, author_df: pd.DataFrame, notes_df: pd
         DG.nodes[n]["pagerank"] = round(float(pr.get(n, 0.0)), 6)
         DG.nodes[n]["mentions"] = int(in_deg.get(n, 0))
         DG.nodes[n]["viz_size"] = round(10.0 + min(tot_deg[n] * 1.2, 45.0), 2)
-        DG.nodes[n]["color"] = "#2563EB" if role == "NoteAuthor_KOC" else "#10B981"
+        DG.nodes[n]["color"] = "#1B4965" if role == "NoteAuthor_KOC" else "#2D6A4F"
 
     nodes_u_rows = [
         {
@@ -731,7 +829,7 @@ def main():
     with open(os.path.join(OUT_DIR, "gephi_analysis_summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 
-    print("Updated Gephi charts successfully.")
+    print("Rendered Gephi networks with Noto Serif SC successfully.")
 
 
 if __name__ == "__main__":
