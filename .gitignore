@@ -1,0 +1,36 @@
+# Environment & Secrets (CRITICAL: Never commit credentials)
+.env
+*.env
+cookies.json
+*.pem
+*.key
+
+# Browser automation data & screenshots
+tmp/
+browser_user_data/
+*.png
+*.jpg
+*.jpeg
+
+# Python environment & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# ZCode / IDE / OS files
+.zcode/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large archive archives (raw data is stored as CSV)
+*.zip
+*.tar.gz
+*.7z

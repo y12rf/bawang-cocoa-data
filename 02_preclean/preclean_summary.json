@@ -1,0 +1,30 @@
+{
+  "raw_csv_total_rows": 10032,
+  "raw_no_comment_placeholder_rows": 543,
+  "notes_funnel": {
+    "raw_unique_notes": 1140,
+    "kept_consumer_ugc_notes": 779,
+    "separated_official_brand_notes": 72,
+    "rejected_notes_total": 289,
+    "rejected_breakdown": {
+      "R2_上市前旧品泛匹配噪音帖": 114,
+      "R5_矩阵号批量克隆通稿与AI_Slop": 99,
+      "R3_非可可系列及联名无关帖": 50,
+      "R4_代下单与免单券交易引流帖": 19,
+      "R1_无字空壳且评论无相关讨论": 7
+    }
+  },
+  "comments_funnel": {
+    "raw_actual_comments": 9489,
+    "kept_consumer_comments": 5009,
+    "kept_author_replies_in_valid_notes": 1405,
+    "rejected_comments_total": 3075,
+    "rejected_breakdown": {
+      "C1_所属笔记已被剔除": 2431,
+      "C5_纯水评或拼单交易黑话": 344,
+      "C3_纯表情包或纯艾特好友无文字": 216,
+      "C4_同用户跨处重复复制刷屏": 82,
+      "C2_外部链接或口令引流垃圾": 2
+    }
+  }
+}
