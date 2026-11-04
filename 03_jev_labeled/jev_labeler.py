@@ -13,8 +13,12 @@ import os
 import sys
 import threading
 import time
+from pathlib import Path
 import pandas as pd
 import requests
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+os.chdir(ROOT_DIR)
 
 API_URL = "https://openrouter.ai/api/alpha/decisions"
 MODEL_NAME = "typesafe/jev-1.13"

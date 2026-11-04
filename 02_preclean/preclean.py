@@ -14,9 +14,13 @@
 import json
 import os
 import re
+from pathlib import Path
 import pandas as pd
 
-RAW_CSV = "霸王茶姬可可系列_1000篇.csv"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+os.chdir(ROOT_DIR)
+
+RAW_CSV = "01_raw/霸王茶姬可可系列_1000篇.csv"
 OUT_DIR = "02_preclean"
 os.makedirs(OUT_DIR, exist_ok=True)
 

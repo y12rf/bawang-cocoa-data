@@ -15,11 +15,15 @@
 """
 import json
 import os
+from pathlib import Path
 import matplotlib
 import matplotlib.patheffects as patheffects
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+os.chdir(ROOT_DIR)
 
 matplotlib.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DengXian"]
 matplotlib.rcParams["axes.unicode_minus"] = False
