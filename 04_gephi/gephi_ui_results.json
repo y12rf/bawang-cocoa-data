@@ -1,0 +1,38 @@
+{
+  "source": "Observed Gephi 0.10.1 native UI; no saved-project verification",
+  "pain": {
+    "nodes": 9,
+    "edges": 26,
+    "directed": false,
+    "average_weighted_degree": 40.222,
+    "layout": "ForceAtlas 2 followed by manual node-position adjustments for label separation",
+    "layout_scaling": 800,
+    "prevent_overlap": true,
+    "preview_font": "Noto Serif SC",
+    "preview_font_size": 18,
+    "preview_proportional_labels": false,
+    "preview_fixed_border": true,
+    "preview_border_width": 0.3,
+    "preview_edge_thickness_multiplier": 0.25,
+    "node_size_encoding": "Uniform size; do not interpret node area as frequency",
+    "edge_count_preserved": 26
+  },
+  "interaction": {
+    "nodes": 1891,
+    "edges": 1786,
+    "directed": true,
+    "layout": "ForceAtlas 2; LinLog and prevent overlap enabled",
+    "layout_scaling_observed": 2,
+    "modularity": 0.958,
+    "communities": 151,
+    "modularity_settings": {"randomize": true, "use_edge_weights": true, "resolution": 1.0},
+    "interpretation": "Exploratory fragmented discussion structure, not validated consumer segments"
+  },
+  "saved_gephi_verified": false,
+  "exported_figure_verified": true,
+  "exported_figures": [
+    {"file": "痛点网络图.png", "width": 1024, "height": 1024, "visual_acceptance": "pass"},
+    {"file": "互动网络图.png", "width": 1024, "height": 1024, "visual_acceptance": "pass"}
+  ],
+  "remaining": ["Save current project containing both workspaces; .gephi verification remains pending"]
+}

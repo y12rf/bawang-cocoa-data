@@ -1,0 +1,13 @@
+﻿阈值,口径,评论数,分母单位数,正权重边数,与基线前五边重合数,基线前五边数
+0.4,all_comments,2096,2096,32,4,5
+0.4,high_conf_comments,1739,1739,31,4,5
+0.4,per_note_OR,2096,268,36,2,5
+0.4,consumer_source_comments,1816,1816,32,4,5
+0.5,all_comments,2096,2096,26,5,5
+0.5,high_conf_comments,1739,1739,26,5,5
+0.5,per_note_OR,2096,268,36,3,5
+0.5,consumer_source_comments,1816,1816,26,5,5
+0.6,all_comments,2096,2096,22,5,5
+0.6,high_conf_comments,1739,1739,21,5,5
+0.6,per_note_OR,2096,268,34,4,5
+0.6,consumer_source_comments,1816,1816,22,5,5

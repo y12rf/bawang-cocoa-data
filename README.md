@@ -13,10 +13,9 @@
 ```text
 01_raw (数据采集: DrissionPage)
   └─> 02_preclean (规则预清洗: 去重、时间窗与非目标品类剔除)
-        └─> 03_jev_labeled (Jev 决策模型语义清洗与多维打标)
-              ├─> 04_gephi (共现网络、单品×痛点二部图、用户互动网络) [待构建]
-              ├─> 05_weka (评论流失风险与笔记互动量预测建模) [待构建]
-              └─> 06_tableau (多维聚合表与可视化图表) [待构建]
+        └─> 03_jev_labeled (Jev 决策模型语义清洗与打标)
+              ├─> 04_gephi (痛点共现网络与用户互动网络)
+              └─> 05_tableau (多维分析数据源与 Tableau 工作簿)
 ```
 
 ## 目录结构
@@ -43,16 +42,44 @@
 │   ├── comments_rejected_rules.csv          # 规则剔除评论及原因记录 (3,075 条)
 │   └── preclean_summary.json                # 规则清洗统计
 │
-└── 03_jev_labeled/                          # 第二阶段：Jev 语义过滤与打标
-    ├── jev_labeler.py                       # Jev API (typesafe/jev-1.13) 批量评估脚本
-    ├── notes_jev_clean_labeled.csv          # 清洗后有效用户笔记及标签 (442 篇)
-    ├── notes_rejected_by_jev.csv            # 模型识别剔除的软广/水文/他牌笔记 (337 篇)
-    ├── comments_jev_clean_labeled.csv       # 清洗后有效消费者观点评论及标签 (2,096 条)
-    ├── comments_rejected_by_jev.csv         # 模型识别剔除与级联剔除评论 (2,913 条)
-    ├── jev_notes_cache.jsonl                # 笔记级 API 响应缓存
-    ├── jev_comments_cache.jsonl             # 评论级 API 响应缓存
-    ├── jev_notes_summary.json               # 笔记打标统计
-    └── jev_comments_summary.json            # 评论打标与痛点统计
+├── 03_jev_labeled/                          # 第二阶段：Jev 语义过滤与打标
+│   ├── jev_labeler.py                       # Jev API 批量评估打标脚本
+│   ├── notes_jev_clean_labeled.csv          # 清洗后有效用户笔记及标签 (442 篇)
+│   ├── notes_rejected_by_jev.csv            # 剔除的软广/水文/他牌笔记 (337 篇)
+│   ├── comments_jev_clean_labeled.csv       # 清洗后有效消费者观点评论及标签 (2,096 条)
+│   ├── comments_rejected_by_jev.csv         # 剔除与级联剔除评论 (2,913 条)
+│   ├── jev_notes_cache.jsonl                # 笔记级 API 响应缓存
+│   ├── jev_comments_cache.jsonl             # 评论级 API 响应缓存
+│   ├── jev_notes_summary.json               # 笔记打标统计
+│   └── jev_comments_summary.json            # 评论打标与痛点统计
+│
+├── 04_gephi/                                # 任务2：社会网络分析产物
+│   ├── pain_nodes.csv / pain_edges.csv      # 9大痛点共现节点表与无向加权边表
+│   ├── pain_network.gexf                    # 痛点共现网络图文件 (9 节点 / 26 条边)
+│   ├── interaction_nodes.csv / _edges.csv   # 评论人->作者互动网络表 (1,891 节点 / 1,786 条边)
+│   ├── interaction_network.gexf             # 互动网络图文件
+│   ├── pain_network.gephi                   # Gephi 原生工程文件
+│   ├── 痛点网络图.png / 互动网络图.png       # Gephi 导出的高清网络图
+│   ├── network_statistics.json              # 网络拓扑指标统计 (加权度、密度、介数等)
+│   └── sensitivity_stability.csv            # 阈值 (0.4/0.5/0.6) 与高把握度子集敏感性分析表
+│
+├── 05_tableau/                              # 任务3：Tableau 可视化数据源与工作簿
+│   ├── cocoa_comments_dashboard.twbx        # Tableau 打包工作簿 (含热图与分布图两张工作表)
+│   ├── 01三饮品九痛点提及率.png             # 单品×痛点提及率热图截图
+│   ├── 02动机与意愿分布.png                 # 动机×单品尝试/复购意愿分布图截图
+│   ├── comments_pain_long.csv               # 痛点分析长表 (2,096 评论 × 9 痛点 = 18,864 行)
+│   ├── comments_analysis.csv                # 评论级分析主表 (2,096 行，含连续意愿与情感)
+│   ├── notes_analysis.csv                   # 笔记级分析主表 (442 行)
+│   ├── product_pain_summary.csv             # 单品痛点聚合汇总表
+│   ├── motivation_product_summary.csv       # 动机与单品意愿聚合表
+│   ├── data_dictionary.csv                  # 字段数据字典
+│   └── data_sources.twbx                    # 仅含提取的基础数据源包
+│
+└── scripts/                                 # 核心分析与构建脚本
+    ├── analysis_common.py                   # 基础分析库 (实体映射、Jaccard计算、图构网等工具函数)
+    ├── build_analysis.py                    # 数据分析与网络构建主脚本 (生成 04 与 05 数据)
+    ├── build_tableau_workbook.py            # Tableau 工作簿自动组装脚本
+    └── test_analysis.py                     # 自动化验证与一致性测试脚本 (14项断言)
 ```
 
 ## 数据清洗统计
@@ -73,6 +100,7 @@
 
 ## 主要统计结果
 
+
 1. **消费驱动因素**：在 442 篇有效用户笔记中，口味驱动占 64.3%（284 篇），IP 周边驱动占 14.7%（65 篇），口味与 IP 双重驱动占 10.0%（44 篇），优惠活动驱动占 9.3%（41 篇），其他日常动机占 1.8%（8 篇）。
 2. **痛点提及率（N=2,096 条有效评论，Jev Noul 概率 $\ge 0.50$）**：
    - 甜腻糊嘴：10.9%（228 条）
@@ -81,12 +109,12 @@
    - 热量焦虑：4.8%（100 条）
    - 门店服务与核销问题：4.3%（91 条）
    - 价格偏贵：4.2%（89 条）
-   - 周边断货：3.3%（69 条）
+   - 周边获取/规则问题（含缺货、赠品发放、盲盒重复及套餐规则）：3.3%（69 条）
    - 味道寡淡：3.2%（68 条）
-   - 咖啡因导致失眠心悸：2.0%（42 条）
+   - 失眠心悸等顾虑/体验提及：2.0%（42 条）；不能据此推断咖啡因的因果作用
 3. **单品痛点分布差异**：
-   - **云漫可可（N=384）**：肠胃腹泻发生率最高（20.8%，80 条），其次为甜腻糊嘴（16.7%，64 条）与苦涩怪味（7.8%，30 条）。
-   - **橙巧可可（N=283）**：苦涩怪味（类似感冒灵/中药味）发生率最高（23.7%，67 条），其次为味道寡淡（7.4%，21 条）与甜腻（5.7%，16 条）。
+   - **云漫可可（N=384）**：该单品样本中肠胃不适的模型识别提及率最高（20.8%，80 条），其次为甜腻糊嘴（16.7%，64 条）与苦涩怪味（7.8%，30 条）。这不是消费者腹泻发生率。
+   - **橙巧可可（N=283）**：该单品样本中苦涩怪味的模型识别提及率最高（23.7%，67 条），其次为味道寡淡（7.4%，21 条）与甜腻（5.7%，16 条）。
    - **可可黑森林（N=284）**：主要集中于甜腻糊嘴（15.1%，43 条）、价格偏贵不值（13.7%，39 条）、热量发胖焦虑（8.5%，24 条）与肠胃不适（7.0%，20 条）。
    - **联名周边相关（N=235）**：主要问题为周边断货秒空（25.5%，60 条）与门店赠品发放/核销纠纷（9.8%，23 条）。
 
@@ -112,9 +140,37 @@ cp .env.example .env
 ### 2. 执行数据预清洗与智能打标
 
 ```bash
-# 阶段一：规则预清洗 (快速完成 779 篇候选笔记与 5,009 条评论的分流预筛)
+# 阶段一：规则预清洗 
 python 02_preclean/preclean.py
 
-# 阶段二：Jev 决策模型语义过滤与打标 (支持 --stage notes / comments / both，全量约 1 分钟完成)
+# 阶段二：Jev 决策模型语义过滤与打标 (支持 --stage notes / comments / both)
 python 03_jev_labeled/jev_labeler.py --stage both --workers 20
 ```
+
+### 3. 执行任务 2 与任务 3 分析数据构建
+
+```bash
+# 运行数据分析与网络构建，输出 04_gephi 和 05_tableau 所需的图文件与数据表
+python -I scripts/build_analysis.py
+
+# 组装 Tableau 工作簿 (包含痛点热图与意愿分布两张工作表)
+python -I scripts/build_tableau_workbook.py --native-package 05_tableau/data_sources.twbx
+
+# 运行自动化一致性验证测试 (包含 14 项完整性与算法断言)
+python -I scripts/test_analysis.py -v
+```
+
+## 成果与交付文件指引
+
+1. **任务 2（社会网络分析）**：
+   - 痛点共现网络图：`04_gephi/痛点网络图.png`（9 节点 / 26 条加权边）
+   - 用户互动网络图：`04_gephi/互动网络图.png`（1,891 节点 / 1,786 条有向边）
+   - Gephi 工程源文件：`04_gephi/pain_network.gephi`
+   - 拓扑指标与敏感性统计：`04_gephi/network_statistics.json`、`04_gephi/sensitivity_stability.csv`
+2. **任务 3（Tableau 多维可视化）**：
+   - Tableau 打包工作簿：`05_tableau/cocoa_comments_dashboard.twbx`
+   - 核心图表截图：`05_tableau/01三饮品九痛点提及率.png`、`05_tableau/02动机与意愿分布.png`
+   - 宽表与长表数据：`05_tableau/comments_analysis.csv`、`05_tableau/comments_pain_long.csv`
+
+
+

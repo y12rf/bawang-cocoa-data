@@ -1,0 +1,351 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gexf xmlns:viz="http://www.gexf.net/1.2draft/viz" xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
+  <meta lastmodifieddate="2026-11-05">
+    <creator>NetworkX 3.6.1</creator>
+  </meta>
+  <graph defaultedgetype="undirected" mode="static" name="Pain co-occurrence; comment unit; threshold &gt;= 0.5">
+    <attributes mode="static" class="edge">
+      <attribute id="6" title="Jaccard" type="double" />
+      <attribute id="7" title="CommonNotesSameComment" type="long" />
+      <attribute id="8" title="Units" type="long" />
+      <attribute id="9" title="Distance" type="double" />
+    </attributes>
+    <attributes mode="static" class="node">
+      <attribute id="0" title="Hits" type="long" />
+      <attribute id="1" title="Rate" type="double" />
+      <attribute id="2" title="Degree" type="long" />
+      <attribute id="3" title="Strength" type="long" />
+      <attribute id="4" title="Betweenness" type="double" />
+      <attribute id="5" title="Clustering" type="double" />
+    </attributes>
+    <nodes>
+      <node id="p_sweet_greasy" label="甜腻糊嘴">
+        <viz:color r="45" g="110" b="170" a="1.0" />
+        <viz:size value="40.0" />
+        <viz:position x="400.0" y="0.0" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="228" />
+          <attvalue for="1" value="0.10877862595419847" />
+          <attvalue for="2" value="7" />
+          <attvalue for="3" value="101" />
+          <attvalue for="4" value="0.8214285714285714" />
+          <attvalue for="5" value="0.7619047619047619" />
+        </attvalues>
+      </node>
+      <node id="p_bitter_weird" label="苦涩怪味">
+        <viz:color r="63" g="110" b="170" a="1.0" />
+        <viz:size value="33.783624946033974" />
+        <viz:position x="306.41777724759123" y="257.1150438746157" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="138" />
+          <attvalue for="1" value="0.06583969465648855" />
+          <attvalue for="2" value="6" />
+          <attvalue for="3" value="37" />
+          <attvalue for="4" value="0.0" />
+          <attvalue for="5" value="1.0" />
+        </attvalues>
+      </node>
+      <node id="p_bland_watery" label="寡淡无味">
+        <viz:color r="81" g="110" b="170" a="1.0" />
+        <viz:size value="27.291323075637006" />
+        <viz:position x="69.45927106677216" y="393.9231012048832" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="68" />
+          <attvalue for="1" value="0.03244274809160305" />
+          <attvalue for="2" value="7" />
+          <attvalue for="3" value="34" />
+          <attvalue for="4" value="0.0" />
+          <attvalue for="5" value="0.8095238095238095" />
+        </attvalues>
+      </node>
+      <node id="p_insomnia" label="失眠心悸">
+        <viz:color r="99" g="110" b="170" a="1.0" />
+        <viz:size value="24.01753105390533" />
+        <viz:position x="-199.99999999999991" y="346.4101615137755" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="42" />
+          <attvalue for="1" value="0.020038167938931296" />
+          <attvalue for="2" value="3" />
+          <attvalue for="3" value="5" />
+          <attvalue for="4" value="0.0" />
+          <attvalue for="5" value="1.0" />
+        </attvalues>
+      </node>
+      <node id="p_stomach" label="肠胃不适">
+        <viz:color r="117" g="110" b="170" a="1.0" />
+        <viz:size value="33.940909479142604" />
+        <viz:position x="-375.8770483143633" y="136.80805733026756" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="140" />
+          <attvalue for="1" value="0.06679389312977099" />
+          <attvalue for="2" value="7" />
+          <attvalue for="3" value="48" />
+          <attvalue for="4" value="0.25" />
+          <attvalue for="5" value="0.8095238095238095" />
+        </attvalues>
+      </node>
+      <node id="p_calorie" label="热量焦虑">
+        <viz:color r="135" g="110" b="170" a="1.0" />
+        <viz:size value="30.543452998910613" />
+        <viz:position x="-375.8770483143634" y="-136.80805733026747" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="100" />
+          <attvalue for="1" value="0.04770992366412214" />
+          <attvalue for="2" value="6" />
+          <attvalue for="3" value="38" />
+          <attvalue for="4" value="0.0" />
+          <attvalue for="5" value="1.0" />
+        </attvalues>
+      </node>
+      <node id="p_price" label="价格嫌贵">
+        <viz:color r="153" g="110" b="170" a="1.0" />
+        <viz:size value="29.493858571490115" />
+        <viz:position x="-200.00000000000017" y="-346.4101615137754" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="89" />
+          <attvalue for="1" value="0.042461832061068704" />
+          <attvalue for="2" value="6" />
+          <attvalue for="3" value="42" />
+          <attvalue for="4" value="0.0" />
+          <attvalue for="5" value="1.0" />
+        </attvalues>
+      </node>
+      <node id="p_merch_scarce" label="周边断货或规则坑">
+        <viz:color r="171" g="110" b="170" a="1.0" />
+        <viz:size value="27.40334891816506" />
+        <viz:position x="69.45927106677199" y="-393.92310120488327" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="69" />
+          <attvalue for="1" value="0.032919847328244274" />
+          <attvalue for="2" value="2" />
+          <attvalue for="3" value="18" />
+          <attvalue for="4" value="0.0" />
+          <attvalue for="5" value="1.0" />
+        </attvalues>
+      </node>
+      <node id="p_service_bad" label="门店体验差">
+        <viz:color r="189" g="110" b="170" a="1.0" />
+        <viz:size value="29.689326745293457" />
+        <viz:position x="306.4177772475911" y="-257.1150438746158" z="0.0" />
+        <attvalues>
+          <attvalue for="0" value="91" />
+          <attvalue for="1" value="0.04341603053435115" />
+          <attvalue for="2" value="8" />
+          <attvalue for="3" value="39" />
+          <attvalue for="4" value="0.25" />
+          <attvalue for="5" value="0.6428571428571429" />
+        </attvalues>
+      </node>
+    </nodes>
+    <edges>
+      <edge source="p_sweet_greasy" target="p_bitter_weird" id="0" weight="16">
+        <attvalues>
+          <attvalue for="6" value="0.045714285714285714" />
+          <attvalue for="7" value="11" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.0625" />
+        </attvalues>
+      </edge>
+      <edge source="p_sweet_greasy" target="p_bland_watery" id="1" weight="9">
+        <attvalues>
+          <attvalue for="6" value="0.0313588850174216" />
+          <attvalue for="7" value="7" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.1111111111111111" />
+        </attvalues>
+      </edge>
+      <edge source="p_sweet_greasy" target="p_calorie" id="2" weight="25">
+        <attvalues>
+          <attvalue for="6" value="0.08250825082508251" />
+          <attvalue for="7" value="18" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.04" />
+        </attvalues>
+      </edge>
+      <edge source="p_sweet_greasy" target="p_merch_scarce" id="3" weight="1">
+        <attvalues>
+          <attvalue for="6" value="0.0033783783783783786" />
+          <attvalue for="7" value="1" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="1.0" />
+        </attvalues>
+      </edge>
+      <edge source="p_sweet_greasy" target="p_price" id="4" weight="20">
+        <attvalues>
+          <attvalue for="6" value="0.06734006734006734" />
+          <attvalue for="7" value="7" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.05" />
+        </attvalues>
+      </edge>
+      <edge source="p_sweet_greasy" target="p_service_bad" id="5" weight="8">
+        <attvalues>
+          <attvalue for="6" value="0.02572347266881029" />
+          <attvalue for="7" value="4" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.125" />
+        </attvalues>
+      </edge>
+      <edge source="p_sweet_greasy" target="p_stomach" id="6" weight="22">
+        <attvalues>
+          <attvalue for="6" value="0.06358381502890173" />
+          <attvalue for="7" value="9" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.045454545454545456" />
+        </attvalues>
+      </edge>
+      <edge source="p_bitter_weird" target="p_bland_watery" id="7" weight="5">
+        <attvalues>
+          <attvalue for="6" value="0.024875621890547265" />
+          <attvalue for="7" value="4" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.2" />
+        </attvalues>
+      </edge>
+      <edge source="p_bitter_weird" target="p_calorie" id="8" weight="2">
+        <attvalues>
+          <attvalue for="6" value="0.00847457627118644" />
+          <attvalue for="7" value="1" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.5" />
+        </attvalues>
+      </edge>
+      <edge source="p_bitter_weird" target="p_price" id="9" weight="2">
+        <attvalues>
+          <attvalue for="6" value="0.008888888888888889" />
+          <attvalue for="7" value="2" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.5" />
+        </attvalues>
+      </edge>
+      <edge source="p_bitter_weird" target="p_service_bad" id="10" weight="1">
+        <attvalues>
+          <attvalue for="6" value="0.0043859649122807015" />
+          <attvalue for="7" value="1" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="1.0" />
+        </attvalues>
+      </edge>
+      <edge source="p_bitter_weird" target="p_stomach" id="11" weight="11">
+        <attvalues>
+          <attvalue for="6" value="0.04119850187265917" />
+          <attvalue for="7" value="6" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.09090909090909091" />
+        </attvalues>
+      </edge>
+      <edge source="p_bland_watery" target="p_calorie" id="12" weight="2">
+        <attvalues>
+          <attvalue for="6" value="0.012048192771084338" />
+          <attvalue for="7" value="2" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.5" />
+        </attvalues>
+      </edge>
+      <edge source="p_bland_watery" target="p_insomnia" id="13" weight="1">
+        <attvalues>
+          <attvalue for="6" value="0.009174311926605505" />
+          <attvalue for="7" value="1" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="1.0" />
+        </attvalues>
+      </edge>
+      <edge source="p_bland_watery" target="p_price" id="14" weight="10">
+        <attvalues>
+          <attvalue for="6" value="0.06802721088435375" />
+          <attvalue for="7" value="2" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.1" />
+        </attvalues>
+      </edge>
+      <edge source="p_bland_watery" target="p_service_bad" id="15" weight="4">
+        <attvalues>
+          <attvalue for="6" value="0.025806451612903226" />
+          <attvalue for="7" value="3" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.25" />
+        </attvalues>
+      </edge>
+      <edge source="p_bland_watery" target="p_stomach" id="16" weight="3">
+        <attvalues>
+          <attvalue for="6" value="0.014634146341463415" />
+          <attvalue for="7" value="3" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.3333333333333333" />
+        </attvalues>
+      </edge>
+      <edge source="p_insomnia" target="p_service_bad" id="17" weight="1">
+        <attvalues>
+          <attvalue for="6" value="0.007575757575757576" />
+          <attvalue for="7" value="1" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="1.0" />
+        </attvalues>
+      </edge>
+      <edge source="p_insomnia" target="p_stomach" id="18" weight="3">
+        <attvalues>
+          <attvalue for="6" value="0.01675977653631285" />
+          <attvalue for="7" value="3" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.3333333333333333" />
+        </attvalues>
+      </edge>
+      <edge source="p_stomach" target="p_calorie" id="19" weight="3">
+        <attvalues>
+          <attvalue for="6" value="0.012658227848101266" />
+          <attvalue for="7" value="2" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.3333333333333333" />
+        </attvalues>
+      </edge>
+      <edge source="p_stomach" target="p_price" id="20" weight="3">
+        <attvalues>
+          <attvalue for="6" value="0.01327433628318584" />
+          <attvalue for="7" value="3" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.3333333333333333" />
+        </attvalues>
+      </edge>
+      <edge source="p_stomach" target="p_service_bad" id="21" weight="3">
+        <attvalues>
+          <attvalue for="6" value="0.013157894736842105" />
+          <attvalue for="7" value="1" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.3333333333333333" />
+        </attvalues>
+      </edge>
+      <edge source="p_calorie" target="p_price" id="22" weight="4">
+        <attvalues>
+          <attvalue for="6" value="0.021621621621621623" />
+          <attvalue for="7" value="3" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.25" />
+        </attvalues>
+      </edge>
+      <edge source="p_calorie" target="p_service_bad" id="23" weight="2">
+        <attvalues>
+          <attvalue for="6" value="0.010582010582010581" />
+          <attvalue for="7" value="2" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.5" />
+        </attvalues>
+      </edge>
+      <edge source="p_price" target="p_service_bad" id="24" weight="3">
+        <attvalues>
+          <attvalue for="6" value="0.01694915254237288" />
+          <attvalue for="7" value="2" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.3333333333333333" />
+        </attvalues>
+      </edge>
+      <edge source="p_merch_scarce" target="p_service_bad" id="25" weight="17">
+        <attvalues>
+          <attvalue for="6" value="0.11888111888111888" />
+          <attvalue for="7" value="4" />
+          <attvalue for="8" value="2096" />
+          <attvalue for="9" value="0.058823529411764705" />
+        </attvalues>
+      </edge>
+    </edges>
+  </graph>
+</gexf>
