@@ -65,7 +65,7 @@ NOTE_QUESTIONS = {
             "authentic_ugc": "真实消费者的主观体验、测评、晒周边、吐槽或日常提问",
             "ai_slop_soft_ad": "AI生成的营销套话水文、探店公关软广或官方宣发互动帖",
             "coupon_trade": "0.01元薅羊毛教程、出免单券、买一送一拼单、代下单或周边买卖交易",
-            "off_topic": "主要讨论其他品牌或非可可系列的其他饮品",
+            "off_topic": "主要讨论其他品牌或非霸王茶姬可可系列的其他饮品",
         },
     },
     "driver": {
@@ -76,6 +76,7 @@ NOTE_QUESTIONS = {
             "ip_driven": "IP周边驱动：主要冲着萌趣趣（Monchhichi）联名周边（冰箱贴、挂卡、贴纸、包材、主题店）",
             "dual_driven": "双重驱动：既详细评价了可可饮品口味，又重点展示了萌趣趣联名周边",
             "promo_driven": "优惠活动驱动：主要冲着买一送一、免单券或低价活动去购买",
+            "other": "其他动机或动机不明显：日常打卡、朋友请客，未明确体现特定驱动维度",
         },
     },
     "post_type": {
@@ -87,6 +88,7 @@ NOTE_QUESTIONS = {
             "merch_show": "晒联名周边、开盲盒、包材DIY手工改造或主题店打卡",
             "complaint": "避雷拔草或维权吐槽（针对难喝、失眠、缺货或门店敷衍）",
             "discuss_ask": "喝前求助提问、求推荐哪款好喝或日常互动",
+            "other": "其他体裁",
         },
     },
     "main_product": {
@@ -99,6 +101,7 @@ NOTE_QUESTIONS = {
             "gelato_cake": "橙巧可可Gelato冰淇淋或可可蛋糕等甜品限定",
             "all_series": "可可系列多款并重或未特指单一饮品",
             "merch_only": "主要讨论萌趣趣联名周边/包材，未重点讨论具体饮品",
+            "other_drink": "主要讨论霸王茶姬其他老单品、其他茶饮品牌或非可可类饮品",
         },
     },
     "sentiment": {
@@ -172,6 +175,7 @@ COMMENT_QUESTIONS = {
             "series_general": "可可系列整体、多款对比或未指明具体哪一款可可",
             "merch_pack": "仅讨论萌趣趣（蒙奇奇）联名周边、冰箱贴、挂卡、贴纸或包材",
             "other_drink": "主要讨论其他品牌（如喜茶、奈雪、阿华田）或霸王茶姬其他老单品（如归云南、碎银子）",
+            "non_product_or_store": "未讨论具体饮品或周边：仅讨论门店选址/服务态度、排队时间、小程序系统，或纯日常情绪互动",
         },
     },
     "motivation": {
@@ -412,19 +416,25 @@ def run_notes_stage(api_key: str, workers: int = 20):
     merged = notes_df.merge(jev_df, on="笔记ID", how="left")
 
     def classify_jev_note(r):
-        # 1. 先抓软广/AI Slop 与 优惠券/周边买卖交易
-        if r.get("noise_subtype_choice") in (
-            "ai_slop_soft_ad",
-            "coupon_trade",
-        ):
-            if r.get("noise_subtype_choice") == "coupon_trade":
+        # 1. 软广与周边/领券交易：两类商业噪音后验概率合并过线才杀（>=0.5），避免低把握度首选误杀真实UGC
+        ad_prob = float(r.get("noise_subtype_prob_ai_slop_soft_ad", 0.0) or 0.0) + float(
+            r.get("noise_subtype_prob_coupon_trade", 0.0) or 0.0
+        )
+        if ad_prob >= 0.50:
+            if float(r.get("noise_subtype_prob_coupon_trade", 0.0) or 0.0) > float(
+                r.get("noise_subtype_prob_ai_slop_soft_ad", 0.0) or 0.0
+            ):
                 return "JEV_剔除_隐蔽领券代下与周边交易帖"
             return "JEV_剔除_隐蔽软广与AI_Slop水文"
         # 2. 信息极少（正文在图片里且无有效评论摘要）：单独识别为“图文无字帖”，不混入文本打标但区分于无关帖
         if r.get("info_sufficiency_score", 2.0) < 0.25 and int(r.get("消费者评论数", 0)) == 0:
             return "JEV_剔除_纯图片无正文缺乏判断信息"
         # 3. 信息足够时被明确判定为非可可或他牌无关帖
-        if r.get("is_relevant_prob", 1.0) < 0.40 or r.get("noise_subtype_choice") == "off_topic":
+        if (
+            r.get("is_relevant_prob", 1.0) < 0.40
+            or r.get("noise_subtype_choice") == "off_topic"
+            or r.get("main_product_choice") == "other_drink"
+        ):
             return "JEV_剔除_非可可或他牌无关帖"
         return "KEEP_AUTHENTIC_UGC"
 
