@@ -92,12 +92,31 @@
 
 ## 运行方式
 
-在项目根目录下配置 `.env`（填入 `API_KEY`）后，通过虚拟环境运行各阶段脚本：
+### 1. 环境准备与依赖安装
+
+推荐使用现代 Python 包管理器 [uv](https://github.com/astral-sh/uv) 极速创建虚拟环境并安装依赖：
 
 ```bash
-# 1. 规则预清洗
+# 1. 创建虚拟环境 (.venv)
+uv venv
+
+# 2. 激活虚拟环境
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+
+# 3. 安装全部依赖
+uv pip install -r requirements.txt
+
+# 4. 配置环境变量 (将 .env.example 复制为 .env 并填入 OpenRouter API_KEY)
+cp .env.example .env
+```
+
+### 2. 执行数据预清洗与智能打标
+
+```bash
+# 阶段一：规则预清洗 (快速完成 779 篇候选笔记与 5,009 条评论的分流预筛)
 python 02_preclean/preclean.py
 
-# 2. Jev 决策模型语义过滤与打标 (支持 --stage notes / comments / both)
+# 阶段二：Jev 决策模型语义过滤与打标 (支持 --stage notes / comments / both，全量约 1 分钟完成)
 python 03_jev_labeled/jev_labeler.py --stage both --workers 20
 ```
