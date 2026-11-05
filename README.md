@@ -94,11 +94,9 @@
 
 ### 1. 环境准备与依赖安装
 
-推荐使用现代 Python 包管理器 [uv](https://github.com/astral-sh/uv) 极速创建虚拟环境并安装依赖：
-
 ```bash
-# 1. 创建虚拟环境 (.venv)
-uv venv
+# 1. 创建虚拟环境
+uv v
 
 # 2. 激活虚拟环境
 # Windows: .venv\Scripts\activate
