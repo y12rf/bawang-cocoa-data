@@ -2,9 +2,9 @@
 """
 第二阶段：Jev System One 决策模型语义精洗与多维业务打标脚本 (jev_labeler.py)
 支持：
-  - --stage notes    : 对 02_preclean/notes_consumer_precleaned.csv (779 篇) 进行语义精洗与13维打标
+  - --stage notes    : 对 02_preclean/notes_consumer_precleaned.csv (779 篇) 进行语义精洗与12维打标
   - --stage comments : 对通过笔记级精洗的有效笔记下的消费者评论进行语义精洗与16维打标（State 含笔记标题+笔记正文+父评论+当前评论，并含 info_sufficiency 信息充分度评分）
-  - 实时 JSONL 断点续传缓存，绝不重复扣费
+  - 实时 JSONL 断点续传缓存
 """
 import argparse
 import concurrent.futures
@@ -39,7 +39,7 @@ def load_api_key() -> str:
     return key
 
 
-# 1. 笔记级 Jev 问题定义（13 题：含 info_sufficiency 信息充分度）
+# 1. 笔记级 Jev 问题定义（12 题：含 info_sufficiency 信息充分度）
 NOTE_QUESTIONS = {
     "info_sufficiency": {
         "type": "score",
@@ -56,14 +56,6 @@ NOTE_QUESTIONS = {
         "criteria": {
             "true": "核心内容或评论区围绕霸王茶姬可可系列口味、点单、联名周边或门店活动展开",
             "false": "主要讨论其他品牌（喜茶、奈雪、爷爷不泡茶等）或霸王茶姬其他旧单品（归云南、伯牙绝弦等），与本次可可系列无关",
-        },
-    },
-    "is_ad_or_slop": {
-        "type": "noul",
-        "instructions": "该帖子是否为营销推广软广、AI生成的宣传水文（AI slop）、品牌宣发互动帖，或0.01元领券/代下单/出周边交易帖？",
-        "criteria": {
-            "true": "包含0.01元/免单券/代点/出周边交易引流，或通篇堆砌官方宣传词、机械排比套话、互动小游戏等缺乏真实个人品尝体验的AI水文/软广",
-            "false": "真实普通消费者的主观品尝测评、真诚种草、吐槽避雷、日常晒单或提问互动",
         },
     },
     "noise_subtype": {
@@ -115,7 +107,7 @@ NOTE_QUESTIONS = {
         "criteria": [
             "强烈负面：明确避雷、觉得极难喝或对门店/周边极度愤怒",
             "偏负面：失望、觉得一般、不值或指出明显缺点",
-            "中立或喜忧参半：客观评价优缺点、对不同单品褒贬不一，或仅为喝前提问",
+            "中立或喜忧参半：客观评价优缺点、对不同单品褒贬不一，或仅为喝前提问，和态度无关",
             "偏正面：觉得好喝、周边可爱，整体满意",
             "强烈正面：极力推荐、惊艳、表示会多次回购",
         ],
@@ -306,7 +298,6 @@ def flatten_note_result(note_id: str, raw_resp: dict) -> dict:
     # Noul questions
     for nk in [
         "is_relevant",
-        "is_ad_or_slop",
         "note_pro_taste",
         "note_pro_ip",
         "note_pain_taste",
@@ -422,7 +413,7 @@ def run_notes_stage(api_key: str, workers: int = 20):
 
     def classify_jev_note(r):
         # 1. 先抓软广/AI Slop 与 优惠券/周边买卖交易
-        if r.get("is_ad_or_slop_prob", 0.0) >= 0.60 or r.get("noise_subtype_choice") in (
+        if r.get("noise_subtype_choice") in (
             "ai_slop_soft_ad",
             "coupon_trade",
         ):
