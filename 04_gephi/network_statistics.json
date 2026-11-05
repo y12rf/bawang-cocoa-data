@@ -1,0 +1,24 @@
+{
+  "metric_source": "Python NetworkX 3.6.1; NOT Gephi-computed",
+  "pain": {
+    "nodes": 9,
+    "positive_edges": 26,
+    "comment_units": 2096,
+    "density": 0.7222222222222222,
+    "components": 1,
+    "weighted_clustering_used": false,
+    "betweenness_distance": "1 / co-occurrence count",
+    "edge_weight_sum": 181
+  },
+  "interaction": {
+    "nodes": 1891,
+    "edges": 1786,
+    "weight_sum": 2096,
+    "self_loops": 0,
+    "density": 0.0004997215996687176,
+    "weak_components": 126,
+    "strong_components": 1891,
+    "reciprocity": 0.0
+  },
+  "layout": "Deterministic circular pain coordinates / grid interaction coordinates; not a Gephi layout result"
+}

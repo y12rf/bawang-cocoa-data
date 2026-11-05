@@ -1,0 +1,112 @@
+﻿数据表,字段,类型,定义或口径,示例
+notes_analysis.csv,笔记ID,字符串,原始字符串；评论→notes_analysis为多对一，但官方来源无UGC标签笔记行，见note_source_index,6ae73649000000000e02dc6f
+notes_analysis.csv,作者ID,字符串,原始作者ID字符串,633ec913000000001802fb42
+notes_analysis.csv,产品,字符串,评论与笔记类别不同；评论橙巧包含Gelato，不与笔记甜品类别强行合并,可可系列多款或未指明
+notes_analysis.csv,产品代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,all_series
+notes_analysis.csv,动机,字符串,模型推断的主要动机，不是用户自报购买原因,优惠驱动
+notes_analysis.csv,动机代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,promo_driven
+notes_analysis.csv,来源,字符串,消费者笔记来源 / 官方或门店笔记来源；指所属笔记，不是评论人身份,消费者笔记来源
+notes_analysis.csv,高把握度样本,数字,整数0/1；评论=信息充分度>=1且情感置信度>=.55；笔记=信息充分度>=.8且动机置信度>=.55；不是人工核验,0
+notes_analysis.csv,体裁代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,multi_review
+notes_analysis.csv,笔记点赞数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,2.0
+notes_analysis.csv,保留分析评论数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,0
+notes_analysis.csv,情感,数字,连续模型分数0强负/1偏负/2中性或混合/3偏正/4强正；保留原值用于分布,2.24
+notes_analysis.csv,情感置信度,数字,原标签模型置信度0–1；并非人工准确率,0.75
+notes_analysis.csv,信息充分度,数字,连续模型分数0信息不足/1基本充分/2充分,1.99
+notes_analysis.csv,信息充分度置信度,数字,原标签模型置信度0–1；并非人工准确率,0.98
+notes_analysis.csv,产品置信度,数字,原标签模型置信度0–1；并非人工准确率,0.95
+notes_analysis.csv,动机置信度,数字,原标签模型置信度0–1；并非人工准确率,0.36
+notes_analysis.csv,note_pro_taste_概率,数字,作者是否明确夸赞可可饮品好喝、醇厚丝滑或风味搭配出色？；原noul true概率0–1,0.31
+notes_analysis.csv,note_pro_taste_命中,数字,作者是否明确夸赞可可饮品好喝、醇厚丝滑或风味搭配出色？；概率>=0.5为1,0
+notes_analysis.csv,note_pro_ip_概率,数字,作者是否明确夸赞萌趣趣（Monchhichi）联名周边可爱、有质感或包材颜值高？；原noul true概率0–1,0.01
+notes_analysis.csv,note_pro_ip_命中,数字,作者是否明确夸赞萌趣趣（Monchhichi）联名周边可爱、有质感或包材颜值高？；概率>=0.5为1,0
+notes_analysis.csv,note_pain_taste_概率,数字,作者是否抱怨饮品太甜腻、太苦涩、味道怪异或寡淡难喝？；原noul true概率0–1,0.45
+notes_analysis.csv,note_pain_taste_命中,数字,作者是否抱怨饮品太甜腻、太苦涩、味道怪异或寡淡难喝？；概率>=0.5为1,0
+notes_analysis.csv,note_pain_health_概率,数字,作者是否提及热量过高怕胖、咖啡因导致失眠心悸，或喝完肠胃不适/头疼？；原noul true概率0–1,0.43
+notes_analysis.csv,note_pain_health_命中,数字,作者是否提及热量过高怕胖、咖啡因导致失眠心悸，或喝完肠胃不适/头疼？；概率>=0.5为1,0
+notes_analysis.csv,note_pain_ops_概率,数字,作者是否抱怨周边缺货抢不到、买一送一核销难、或门店员工服务敷衍？；原noul true概率0–1,0.02
+notes_analysis.csv,note_pain_ops_命中,数字,作者是否抱怨周边缺货抢不到、买一送一核销难、或门店员工服务敷衍？；概率>=0.5为1,0
+comments_analysis.csv,评论ID,字符串,原始字符串；评论唯一键，长表中每个评论恰好9行,6ae718050000000012026e74
+comments_analysis.csv,笔记ID,字符串,原始字符串；评论→notes_analysis为多对一，但官方来源无UGC标签笔记行，见note_source_index,6ae6fc280000000026027f09
+comments_analysis.csv,评论人ID,字符串,原始评论人ID字符串,5936772e6a6a69576982e0bf
+comments_analysis.csv,作者ID,字符串,原始作者ID字符串,5f18fbc0000000000101fd52
+comments_analysis.csv,父评论ID,字符串,可引用未纳入2096条样本的父评论；不可假设全量可关联,6ae718050000000012026e74
+comments_analysis.csv,父评论在分析样本内,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,0
+comments_analysis.csv,产品,字符串,评论与笔记类别不同；评论橙巧包含Gelato，不与笔记甜品类别强行合并,可可系列整体或多款
+comments_analysis.csv,产品代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,series_general
+comments_analysis.csv,动机,字符串,模型推断的主要动机，不是用户自报购买原因,口味品质
+comments_analysis.csv,动机代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,taste
+comments_analysis.csv,来源,字符串,消费者笔记来源 / 官方或门店笔记来源；指所属笔记，不是评论人身份,消费者笔记来源
+comments_analysis.csv,高把握度样本,数字,整数0/1；评论=信息充分度>=1且情感置信度>=.55；笔记=信息充分度>=.8且动机置信度>=.55；不是人工核验,1
+comments_analysis.csv,评论层级,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,一级评论
+comments_analysis.csv,评论点赞数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,1.0
+comments_analysis.csv,情感,数字,连续模型分数0强负/1偏负/2中性或混合/3偏正/4强正；保留原值用于分布,0.16
+comments_analysis.csv,意愿,数字,连续模型分数0抗拒/1观望或一般/2积极尝试或复购；不是购买记录或真实复购,0.07
+comments_analysis.csv,信息充分度,数字,连续模型分数0信息不足/1基本充分/2充分,1.87
+comments_analysis.csv,情感置信度,数字,原标签模型置信度0–1；并非人工准确率,0.87
+comments_analysis.csv,意愿置信度,数字,原标签模型置信度0–1；并非人工准确率,0.9
+comments_analysis.csv,产品置信度,数字,原标签模型置信度0–1；并非人工准确率,0.66
+comments_analysis.csv,动机置信度,数字,原标签模型置信度0–1；并非人工准确率,0.95
+comments_analysis.csv,信息充分度置信度,数字,原标签模型置信度0–1；并非人工准确率,0.82
+comments_analysis.csv,p_sweet_greasy_概率,数字,【痛点：甜腻糊嘴】评论是否反映饮品太甜、发腻、齁甜、奶油顶腻，或像廉价巧克力奶/阿华田？；原noul true概率0–1,0.22
+comments_analysis.csv,p_sweet_greasy_命中,数字,甜腻糊嘴，概率>=0.5为1，否则0,0
+comments_analysis.csv,p_bitter_weird_概率,数字,【痛点：苦涩怪味】评论是否反映饮品太苦、中药味、像39感冒灵/急支糖浆、茶涩，或橙子配巧克力味道怪异黑暗？；原noul true概率0–1,0.58
+comments_analysis.csv,p_bitter_weird_命中,数字,苦涩怪味，概率>=0.5为1，否则0,1
+comments_analysis.csv,p_bland_watery_概率,数字,【痛点：寡淡无味】评论是否反映饮品味道寡淡、水感重、可可味不浓，或喝不出茶香/桂花香/橙香？；原noul true概率0–1,0.17
+comments_analysis.csv,p_bland_watery_命中,数字,寡淡无味，概率>=0.5为1，否则0,0
+comments_analysis.csv,p_insomnia_概率,数字,【痛点：失眠心悸】评论是否反映喝完后因咖啡因导致失眠、半夜清醒睡不着、心慌心悸或头晕头疼？；原noul true概率0–1,0.36
+comments_analysis.csv,p_insomnia_命中,数字,失眠心悸，概率>=0.5为1，否则0,0
+comments_analysis.csv,p_stomach_概率,数字,【痛点：肠胃不适】评论是否反映喝完后拉肚子、腹泻、窜稀、反胃恶心或肚子疼？；原noul true概率0–1,0.03
+comments_analysis.csv,p_stomach_命中,数字,肠胃不适，概率>=0.5为1，否则0,0
+comments_analysis.csv,p_calorie_概率,数字,【痛点：热量焦虑】评论是否担心饮品热量太高、卡路里爆炸、怕胖或糖分油脂负担重？；原noul true概率0–1,0.06
+comments_analysis.csv,p_calorie_命中,数字,热量焦虑，概率>=0.5为1，否则0,0
+comments_analysis.csv,p_price_概率,数字,【痛点：价格嫌贵】评论是否觉得饮品或套餐价格贵（如18-20多元一杯）、外卖溢价高、不值这个价？；原noul true概率0–1,0.06
+comments_analysis.csv,p_price_命中,数字,价格嫌贵，概率>=0.5为1，否则0,0
+comments_analysis.csv,p_merch_scarce_概率,数字,【痛点：周边断货或规则坑】评论是否抱怨萌趣趣冰箱贴/挂卡/徽章缺货下架、门店不给周边、盲盒重复，或套餐捆绑规则坑？；原noul true概率0–1,0.21
+comments_analysis.csv,p_merch_scarce_命中,数字,周边断货或规则坑，概率>=0.5为1，否则0,0
+comments_analysis.csv,p_service_bad_概率,数字,【痛点：门店体验差】评论是否抱怨门店员工态度差、制作敷衍（如没摇匀、少给料）、出餐慢，或小程序买一送一核销难？；原noul true概率0–1,0.46
+comments_analysis.csv,p_service_bad_命中,数字,门店体验差，概率>=0.5为1，否则0,0
+comments_pain_long.csv,评论ID,字符串,原始字符串；评论唯一键，长表中每个评论恰好9行,6ae718050000000012026e74
+comments_pain_long.csv,笔记ID,字符串,原始字符串；评论→notes_analysis为多对一，但官方来源无UGC标签笔记行，见note_source_index,6ae6fc280000000026027f09
+comments_pain_long.csv,产品,字符串,评论与笔记类别不同；评论橙巧包含Gelato，不与笔记甜品类别强行合并,可可系列整体或多款
+comments_pain_long.csv,产品代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,series_general
+comments_pain_long.csv,动机,字符串,模型推断的主要动机，不是用户自报购买原因,口味品质
+comments_pain_long.csv,动机代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,taste
+comments_pain_long.csv,来源,字符串,消费者笔记来源 / 官方或门店笔记来源；指所属笔记，不是评论人身份,消费者笔记来源
+comments_pain_long.csv,高把握度样本,数字,整数0/1；评论=信息充分度>=1且情感置信度>=.55；笔记=信息充分度>=.8且动机置信度>=.55；不是人工核验,1
+comments_pain_long.csv,产品置信度,数字,原标签模型置信度0–1；并非人工准确率,0.66
+comments_pain_long.csv,动机置信度,数字,原标签模型置信度0–1；并非人工准确率,0.95
+comments_pain_long.csv,情感置信度,数字,原标签模型置信度0–1；并非人工准确率,0.87
+comments_pain_long.csv,痛点,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,甜腻糊嘴
+comments_pain_long.csv,痛点代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,p_sweet_greasy
+comments_pain_long.csv,痛点概率,数字,模型noul true概率0–1；不是医学诊断/真实事件确认,0.22
+comments_pain_long.csv,痛点命中,数字,整数0/1；痛点概率>=0.5。单表热图SUM([痛点命中])/COUNT([评论ID])；必须放产品与痛点维度,0
+comments_pain_long.csv,分母行,数字,每条评论×痛点为1；按产品×痛点SUM分母行或COUNT评论ID；source/high筛选同时作用分子分母,1
+comments_pain_long.csv,阈值,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,0.5
+note_source_index.csv,笔记ID,字符串,原始字符串；评论→notes_analysis为多对一，但官方来源无UGC标签笔记行，见note_source_index,6ae73649000000000e02dc6f
+note_source_index.csv,作者ID,字符串,原始作者ID字符串,633ec913000000001802fb42
+note_source_index.csv,来源,字符串,消费者笔记来源 / 官方或门店笔记来源；指所属笔记，不是评论人身份,消费者笔记来源
+note_source_index.csv,是否有UGC标签,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,1
+note_source_index.csv,保留分析评论数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,0
+product_pain_summary.csv,来源切片,字符串,互斥来源加一个全部来源合计；筛选单个切片，禁止叠加全部与明细,全部来源
+product_pain_summary.csv,把握度切片,字符串,全部样本/仅高把握度两组有重叠；筛选单个切片，禁止跨切片相加,全部样本
+product_pain_summary.csv,产品代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,chengqiao
+product_pain_summary.csv,产品,字符串,评论与笔记类别不同；评论橙巧包含Gelato，不与笔记甜品类别强行合并,橙巧可可（评论含Gelato）
+product_pain_summary.csv,痛点代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,p_sweet_greasy
+product_pain_summary.csv,痛点,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,甜腻糊嘴
+product_pain_summary.csv,命中评论数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,16
+product_pain_summary.csv,分母评论数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,283
+product_pain_summary.csv,命中率,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,0.05653710247349823
+product_pain_summary.csv,小样本提示,字符串,n<30谨慎解读；描述性样本不可外推总体,n<30，谨慎解读
+motivation_product_summary.csv,来源切片,字符串,互斥来源加一个全部来源合计；筛选单个切片，禁止叠加全部与明细,全部来源
+motivation_product_summary.csv,把握度切片,字符串,全部样本/仅高把握度两组有重叠；筛选单个切片，禁止跨切片相加,全部样本
+motivation_product_summary.csv,产品代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,chengqiao
+motivation_product_summary.csv,产品,字符串,评论与笔记类别不同；评论橙巧包含Gelato，不与笔记甜品类别强行合并,橙巧可可（评论含Gelato）
+motivation_product_summary.csv,动机代码,字符串,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,taste
+motivation_product_summary.csv,动机,字符串,模型推断的主要动机，不是用户自报购买原因,口味品质
+motivation_product_summary.csv,评论数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,239
+motivation_product_summary.csv,产品分母评论数,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,283
+motivation_product_summary.csv,产品内动机占比,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,0.8445229681978799
+motivation_product_summary.csv,平均意愿,数字,单元格评论连续意愿分数均值；不是转化率或真实复购率,1.0811715481171544
+motivation_product_summary.csv,平均情感,数字,按字段字面含义；计数为整数，比例0–1，空值表示分母为0,2.030041841004184
+motivation_product_summary.csv,小样本提示,字符串,n<30谨慎解读；描述性样本不可外推总体,n<30，谨慎解读
