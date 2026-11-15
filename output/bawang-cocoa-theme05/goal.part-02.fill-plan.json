@@ -1,0 +1,1892 @@
+{
+  "goal": "e:\\Desktop\\2026本科课程\\12. 大数据营销\\qizhong\\output\\bawang-cocoa-theme05\\goal.part-02.json",
+  "themePack": "theme05",
+  "slideCount": 5,
+  "part": {
+    "index": 2,
+    "total": 3,
+    "startSlide": 6,
+    "endSlide": 10
+  },
+  "slides": [
+    {
+      "slide": 6,
+      "selectedVariant": "v1",
+      "variants": [
+        {
+          "id": "v1",
+          "kind": "template",
+          "layout": "theme05_page049",
+          "label": "增长漏斗 Funnel",
+          "roles": [
+            "data",
+            "distribution",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 45
+              },
+              {
+                "key": "copy.funnelCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.funnelUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.galleryCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.galleryUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.metrics",
+                "role": "metric",
+                "visibleCount": 2,
+                "maxCount": 2,
+                "countKey": null,
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              },
+              {
+                "key": "copy.tiers",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "tierCount",
+                "itemShape": {
+                  "en": "string",
+                  "zh": "string",
+                  "v": "number"
+                },
+                "itemFields": {
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "zh": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "v": {
+                    "role": "eyebrow",
+                    "type": "number",
+                    "numericRange": {
+                      "observedMin": 4,
+                      "observedMax": 8
+                    },
+                    "numericBounds": {
+                      "min": 0,
+                      "max": 8.8,
+                      "enforced": false
+                    },
+                    "maxChars": 18
+                  }
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "kind": "template",
+          "layout": "theme05_page059",
+          "label": "生态环图 Orbit",
+          "roles": [
+            "relationship",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 47
+              },
+              {
+                "key": "copy.hub.en",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.hub.zh",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.nodes",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "nodeCount",
+                "itemShape": {
+                  "en": "string",
+                  "zh": "string",
+                  "v": "number"
+                },
+                "itemFields": {
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "zh": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "v": {
+                    "role": "eyebrow",
+                    "type": "number",
+                    "numericRange": {
+                      "observedMin": 7,
+                      "observedMax": 64
+                    },
+                    "numericBounds": {
+                      "min": 0,
+                      "max": 70.4,
+                      "enforced": false
+                    },
+                    "maxChars": 18
+                  }
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "kind": "template",
+          "layout": "theme05_page064",
+          "label": "区域分布 Spread",
+          "roles": [
+            "distribution",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.locale",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 77
+              },
+              {
+                "key": "copy.matrixNote",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 31
+              },
+              {
+                "key": "copy.matrixCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.matrixUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.legendCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.legendUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.metrics",
+                "role": "metric",
+                "visibleCount": 2,
+                "maxCount": 2,
+                "countKey": null,
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              },
+              {
+                "key": "copy.categories",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "categoryCount",
+                "itemShape": {
+                  "name": "string",
+                  "en": "string"
+                },
+                "itemFields": {
+                  "name": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  }
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 0,
+                "maxCount": 2,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "kind": "bespoke",
+          "adjustable": false,
+          "designTask": {
+            "status": "generated",
+            "instruction": "保留 scaffold 生成的 composition 结构与 projection bindings；业务值只修改 slide.content.presentation，不写回 composition。"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "selectedVariant": "v1",
+      "variants": [
+        {
+          "id": "v1",
+          "kind": "template",
+          "layout": "theme05_page064",
+          "label": "区域分布 Spread",
+          "roles": [
+            "distribution",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.locale",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 77
+              },
+              {
+                "key": "copy.matrixNote",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 31
+              },
+              {
+                "key": "copy.matrixCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.matrixUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.legendCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.legendUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.metrics",
+                "role": "metric",
+                "visibleCount": 2,
+                "maxCount": 2,
+                "countKey": null,
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              },
+              {
+                "key": "copy.categories",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "categoryCount",
+                "itemShape": {
+                  "name": "string",
+                  "en": "string"
+                },
+                "itemFields": {
+                  "name": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  }
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 0,
+                "maxCount": 2,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "kind": "template",
+          "layout": "theme05_page033",
+          "label": "赛道聚焦 Spotlight",
+          "roles": [
+            "case",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.en",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sub",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 60
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.metrics",
+                "role": "metric",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "metricCount",
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 2,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "kind": "template",
+          "layout": "theme05_page059",
+          "label": "生态环图 Orbit",
+          "roles": [
+            "relationship",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 47
+              },
+              {
+                "key": "copy.hub.en",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.hub.zh",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.nodes",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "nodeCount",
+                "itemShape": {
+                  "en": "string",
+                  "zh": "string",
+                  "v": "number"
+                },
+                "itemFields": {
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "zh": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "v": {
+                    "role": "eyebrow",
+                    "type": "number",
+                    "numericRange": {
+                      "observedMin": 7,
+                      "observedMax": 64
+                    },
+                    "numericBounds": {
+                      "min": 0,
+                      "max": 70.4,
+                      "enforced": false
+                    },
+                    "maxChars": 18
+                  }
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "kind": "bespoke",
+          "adjustable": false,
+          "designTask": {
+            "status": "generated",
+            "instruction": "保留 scaffold 生成的 composition 结构与 projection bindings；业务值只修改 slide.content.presentation，不写回 composition。"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "selectedVariant": "v1",
+      "variants": [
+        {
+          "id": "v1",
+          "kind": "template",
+          "layout": "theme05_page063",
+          "label": "图像主视觉 Profile",
+          "roles": [
+            "case",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.cluster",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.locale",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 61
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.metrics",
+                "role": "metric",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "metricCount",
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              },
+              {
+                "key": "copy.tags",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "tagCount",
+                "itemShape": "string",
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "kind": "template",
+          "layout": "theme05_page065",
+          "label": "三类资源 Triad",
+          "roles": [],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.kicker",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 24
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              },
+              {
+                "key": "copy.leadSub",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.quote",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 31
+              },
+              {
+                "key": "copy.sub",
+                "role": "body",
+                "type": "string",
+                "maxChars": 53
+              },
+              {
+                "key": "copy.railCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.railUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.op",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.src",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.pillars",
+                "role": "misc",
+                "visibleCount": 3,
+                "maxCount": 3,
+                "countKey": "pillarCount",
+                "itemShape": {
+                  "en": "string",
+                  "zh": "string",
+                  "note": "string"
+                },
+                "itemFields": {
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "zh": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "note": {
+                    "role": "body",
+                    "type": "string",
+                    "maxChars": 36
+                  }
+                }
+              }
+            ],
+            "media": []
+          }
+        },
+        {
+          "id": "v3",
+          "kind": "template",
+          "layout": "theme05_page069",
+          "label": "算力集群 Foundry",
+          "roles": [
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.en",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.zh",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sub",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 58
+              },
+              {
+                "key": "copy.galleryCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.galleryUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.rackCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.rackUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.rackReadK",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.kpis",
+                "role": "metric",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": null,
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "kind": "bespoke",
+          "adjustable": false,
+          "designTask": {
+            "status": "generated",
+            "instruction": "保留 scaffold 生成的 composition 结构与 projection bindings；业务值只修改 slide.content.presentation，不写回 composition。"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "selectedVariant": "v1",
+      "variants": [
+        {
+          "id": "v1",
+          "kind": "template",
+          "layout": "theme05_page071",
+          "label": "转化漏斗 Gateway",
+          "roles": [
+            "distribution",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.en",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.zh",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sub",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 60
+              },
+              {
+                "key": "copy.galleryCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.galleryUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.ladderCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.ladderUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.kpis",
+                "role": "metric",
+                "visibleCount": 3,
+                "maxCount": 3,
+                "countKey": null,
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              },
+              {
+                "key": "copy.ladder",
+                "role": "misc",
+                "visibleCount": 3,
+                "maxCount": 3,
+                "countKey": null,
+                "itemShape": {
+                  "k": "string",
+                  "en": "string",
+                  "v": "string",
+                  "unit": "string",
+                  "rate": "string"
+                },
+                "itemFields": {
+                  "k": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "v": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "unit": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "rate": {
+                    "role": "metric",
+                    "type": "string",
+                    "maxChars": 9
+                  }
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 2,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "kind": "template",
+          "layout": "theme05_page057",
+          "label": "资源类型 Resource",
+          "roles": [
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 77
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.tiles",
+                "role": "list-item",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "cardCount",
+                "itemShape": {
+                  "en": "string",
+                  "zh": "string",
+                  "v": "string",
+                  "unit": "string"
+                },
+                "itemFields": {
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "zh": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "v": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "unit": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  }
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "kind": "template",
+          "layout": "theme05_page063",
+          "label": "图像主视觉 Profile",
+          "roles": [
+            "case",
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.cluster",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.locale",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 61
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.metrics",
+                "role": "metric",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "metricCount",
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              },
+              {
+                "key": "copy.tags",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "tagCount",
+                "itemShape": "string",
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "kind": "bespoke",
+          "adjustable": false,
+          "designTask": {
+            "status": "generated",
+            "instruction": "保留 scaffold 生成的 composition 结构与 projection bindings；业务值只修改 slide.content.presentation，不写回 composition。"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "selectedVariant": "v1",
+      "variants": [
+        {
+          "id": "v1",
+          "kind": "template",
+          "layout": "theme05_page065",
+          "label": "三类资源 Triad",
+          "roles": [],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.kicker",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 24
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              },
+              {
+                "key": "copy.leadSub",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.quote",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 31
+              },
+              {
+                "key": "copy.sub",
+                "role": "body",
+                "type": "string",
+                "maxChars": 53
+              },
+              {
+                "key": "copy.railCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.railUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.op",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.src",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.pillars",
+                "role": "misc",
+                "visibleCount": 3,
+                "maxCount": 3,
+                "countKey": "pillarCount",
+                "itemShape": {
+                  "en": "string",
+                  "zh": "string",
+                  "note": "string"
+                },
+                "itemFields": {
+                  "en": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "zh": {
+                    "role": "eyebrow",
+                    "type": "string",
+                    "maxChars": 18
+                  },
+                  "note": {
+                    "role": "body",
+                    "type": "string",
+                    "maxChars": 36
+                  }
+                }
+              }
+            ],
+            "media": []
+          }
+        },
+        {
+          "id": "v2",
+          "kind": "template",
+          "layout": "theme05_page037",
+          "label": "金句 Statement",
+          "roles": [
+            "data",
+            "report",
+            "statement",
+            "metrics",
+            "observation"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.kicker",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 29
+              },
+              {
+                "key": "copy.index",
+                "role": "metric",
+                "type": "string",
+                "maxChars": 9
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.leadZh",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.leadEn",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 20
+              },
+              {
+                "key": "copy.quote",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 40
+              },
+              {
+                "key": "copy.sub",
+                "role": "body",
+                "type": "string",
+                "maxChars": 47
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.keywords",
+                "role": "misc",
+                "visibleCount": 3,
+                "maxCount": 3,
+                "countKey": "keywordCount",
+                "itemShape": "string",
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              }
+            ],
+            "media": []
+          }
+        },
+        {
+          "id": "v3",
+          "kind": "template",
+          "layout": "theme05_page062",
+          "label": "区域定位 Locale",
+          "roles": [
+            "image"
+          ],
+          "fillPlan": {
+            "text": [
+              {
+                "key": "copy.eyebrow",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.title",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.sheet",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.marker",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.locale",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.lead",
+                "role": "body",
+                "type": "string",
+                "maxChars": 68
+              },
+              {
+                "key": "copy.mediaCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mediaUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mosaicCap",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.mosaicUnit",
+                "role": "eyebrow",
+                "type": "string",
+                "maxChars": 18
+              },
+              {
+                "key": "copy.conclusion",
+                "role": "body",
+                "type": "string",
+                "maxChars": 36
+              }
+            ],
+            "arrays": [
+              {
+                "key": "copy.tags",
+                "role": "misc",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "tagCount",
+                "itemShape": "string",
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              },
+              {
+                "key": "copy.metrics",
+                "role": "metric",
+                "visibleCount": 4,
+                "maxCount": 4,
+                "countKey": "metricCount",
+                "itemShape": [
+                  "string",
+                  "string",
+                  "string"
+                ],
+                "item": {
+                  "role": "eyebrow",
+                  "maxChars": 18
+                }
+              }
+            ],
+            "media": [
+              {
+                "key": "images",
+                "write": "props.images",
+                "visibleCount": 1,
+                "maxCount": 3,
+                "countKey": "imageCount",
+                "accepts": [
+                  "image",
+                  "video"
+                ],
+                "acceptedKindsSource": "mediaArrayField",
+                "itemShape": "string | {src,kind,type}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "kind": "bespoke",
+          "adjustable": false,
+          "designTask": {
+            "status": "generated",
+            "instruction": "保留 scaffold 生成的 composition 结构与 projection bindings；业务值只修改 slide.content.presentation，不写回 composition。"
+          }
+        }
+      ]
+    }
+  ]
+}

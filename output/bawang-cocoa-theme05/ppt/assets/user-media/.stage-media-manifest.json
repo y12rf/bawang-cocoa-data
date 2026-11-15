@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "sourceId": "69689c9a1820",
+      "relative": "assets/user-media/media.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "1d90f87854bd",
+      "relative": "assets/user-media/media-1d90f87854bd.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "a4a452205502",
+      "relative": "assets/user-media/weka-feature-importance.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "cb3f31f9f108",
+      "relative": "assets/user-media/01.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "81384e80b197",
+      "relative": "assets/user-media/02.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "3c8798132a75",
+      "relative": "assets/user-media/03.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "0a371b2fdcc6",
+      "relative": "assets/user-media/figs3-driver-motivation.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "d824ef232b68",
+      "relative": "assets/user-media/figs5-keyword-resonance.png",
+      "kind": "image",
+      "mime": "image/png"
+    }
+  ]
+}
