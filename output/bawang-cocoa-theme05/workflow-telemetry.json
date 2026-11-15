@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "runId": "20261115112521531-af0b077f",
+  "runId": "20261115115415882-27c7cffc",
   "goalPath": "e:\\Desktop\\2026本科课程\\12. 大数据营销\\qizhong\\output\\bawang-cocoa-theme05\\goal.json",
-  "startedAt": "2026-11-15T11:25:21.532Z",
-  "updatedAt": "2026-11-15T11:25:21.840Z",
-  "totalDurationMs": 308,
+  "startedAt": "2026-11-15T11:54:15.884Z",
+  "updatedAt": "2026-11-15T11:54:16.243Z",
+  "totalDurationMs": 359,
   "totalStageCount": 1,
   "failureCount": 0,
   "retryCount": 0,
@@ -14,13 +14,13 @@
       "successCount": 1,
       "failureCount": 0,
       "retryCount": 0,
-      "durationMs": 308,
+      "durationMs": 359,
       "lastStatus": "passed",
       "lastFailureCategory": null,
       "lastFailureReason": null,
       "metrics": {
-        "logicalPageCount": 12,
-        "renderedSlideCount": 12
+        "logicalPageCount": 15,
+        "renderedSlideCount": 15
       }
     }
   },
