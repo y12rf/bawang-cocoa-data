@@ -5,7 +5,7 @@
 | 序号 | 材料内容 | 文件路径 | 说明 |
 | :---: | :--- | :--- | :--- |
 | **1** | **分析报告** | [`deliverables/霸王茶姬可可系列大数据营销分析报告.docx`](霸王茶姬可可系列大数据营销分析报告.docx)<br>*(Markdown 版：[`deliverables/完整分析报告.md`](完整分析报告.md))* | 包含核心摘要、数据采集与筛选方法、Gephi 关系网络、Weka 意愿分析、Tableau 多维对比图表、C1–C7 沟通方案，以及 AI 协作过程说明。 |
-| **2** | **演示文稿** | [`deliverables/霸王茶姬可可系列大数据营销期中汇报.pptx`](霸王茶姬可可系列大数据营销期中汇报.pptx)<br>*(交互网页版：[`output/bawang-cocoa-theme05/ppt/index.html`](../output/bawang-cocoa-theme05/ppt/index.html))*<br>*(演讲稿：[`deliverables/课堂展示演讲稿.md`](课堂展示演讲稿.md))* | 15 页 `theme05` 汇报演示文稿与配套课堂展示口播稿，融入真实小红书评价示例与评论区回复实例。 |
+| **2** | **演示文稿** | [`deliverables/霸王茶姬可可系列大数据营销期中汇报.pptx`](霸王茶姬可可系列大数据营销期中汇报.pptx)<br>*(交互网页版：[`output/bawang-cocoa-theme05-v4/ppt/index.html`](../output/bawang-cocoa-theme05-v4/ppt/index.html))*<br>*(演讲稿：[`deliverables/课堂展示演讲稿.md`](课堂展示演讲稿.md))* | 24 页 `theme05` 低密分页汇报演示文稿与配套课堂展示口播稿，融入真实小红书评价原话与评论区回复实例。 |
 | **3** | **原始数据集** | [`01_raw/霸王茶姬可可系列_1000篇.csv`](../01_raw/霸王茶姬可可系列_1000篇.csv) | 10,032 行 × 21 列，涵盖 1,140 篇去重笔记与 9,489 条实际评论（经两轮筛选出 442 篇消费者笔记与 2,096 条观点评论）。 |
 
 ## 二、支撑数据与辅助材料
