@@ -60,7 +60,7 @@
 │   ├── interaction_network.gexf             # 互动网络图文件
 │   ├── pain_network.gephi                   # Gephi 原生工程文件
 │   ├── 痛点网络图.png / 互动网络图.png       # Gephi 导出的高清网络图
-│   ├── network_statistics.json              # 网络拓扑指标统计 (加权度、密度、介数等)
+│   ├── network_statistics.json              # 网络指标统计 (加权度、密度、中心性等)
 │   └── sensitivity_stability.csv            # 阈值 (0.4/0.5/0.6) 与高把握度子集敏感性分析表
 │
 ├── 05_tableau/                              # 任务3：Tableau 可视化数据源与工作簿
@@ -89,18 +89,16 @@
 │
 ├── deliverables/                            # 课程最终提交三件套与演讲稿
 │   ├── 霸王茶姬可可系列大数据营销分析报告.docx # 完整分析报告（含封面、目录、图表、AI日志）
-│   ├── 霸王茶姬可可系列大数据营销期中汇报.pptx # 14 页定稿演示文档（含演讲备注）
+│   ├── 霸王茶姬可可系列大数据营销期中汇报.pptx # 12 页宽屏定稿演示文档
 │   ├── 课堂展示演讲稿.md                    # 5–6 分钟课堂限时展示口播稿
-│   ├── 完整分析报告.md                      # 报告摘要镜像
+│   ├── 完整分析报告.md                      # 报告全文镜像
 │   └── README_提交清单.md                   # 智慧树三件套提交指引
 │
 └── scripts/                                 # 核心分析与构建脚本
     ├── analysis_common.py                   # 基础分析库 (实体映射、Jaccard计算、图构网等工具函数)
     ├── build_analysis.py                    # 数据分析与网络构建主脚本 (生成 04 与 05 数据)
     ├── build_tableau_workbook.py            # Tableau 工作簿自动组装脚本
-    ├── build_weka_and_priority.py           # Weka ARFF 导出、预测建模与行动矩阵绘图脚本
-    ├── build_final_ppt.py                   # 14 页定稿 PPTX 生成脚本
-    ├── build_report.py                      # 完整 Word/Markdown 分析报告生成脚本
+    ├── build_weka_and_priority.py           # Weka ARFF 导出、预测建模与矩阵绘图脚本
     └── test_analysis.py                     # 自动化验证与一致性测试脚本 (14项断言)
 ```
 
@@ -186,13 +184,13 @@ python -I scripts/test_analysis.py -v
 
 1. **智慧树平台提交三件套**：
    - 完整分析报告：`deliverables/霸王茶姬可可系列大数据营销分析报告.docx`（含封面、目录、全部分析过程、图表、AI 日志与数据集说明）
-   - PPT 演示文档：`deliverables/霸王茶姬可可系列大数据营销期中汇报.pptx`（14 页定稿版，附 `deliverables/课堂展示演讲稿.md`）
+   - PPT 演示文档：`deliverables/霸王茶姬可可系列大数据营销期中汇报.pptx`（12 页宽屏版，附 `deliverables/课堂展示演讲稿.md` 及交互网页版 `output/bawang-cocoa-theme05/ppt/index.html`）
    - 原始数据集：`01_raw/霸王茶姬可可系列_1000篇.csv`（10,032 行 / 21 字段）
 2. **任务 2（社会网络分析与探索预测）**：
    - 痛点共现网络图：`04_gephi/痛点网络图.png`（9 节点 / 26 条加权边）
    - 用户互动网络图：`04_gephi/互动网络图.png`（1,891 节点 / 1,786 条有向边）
    - Gephi 工程源文件：`04_gephi/pain_network.gephi`
-   - 拓扑指标与敏感性统计：`04_gephi/network_statistics.json`、`04_gephi/sensitivity_stability.csv`
+   - 网络关系指标与敏感性统计：`04_gephi/network_statistics.json`、`04_gephi/sensitivity_stability.csv`
    - 选做探索性预测：`05_weka/cocoa_comments_model.arff`、`05_weka/weka_feature_importance.png`
 3. **任务 3（Tableau 多维可视化）**：
    - Tableau 打包工作簿：`05_tableau/cocoa_comments_dashboard.twbx`

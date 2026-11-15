@@ -294,13 +294,13 @@ def plot_action_matrix(results: dict, out_png: Path) -> None:
             zorder=4,
         )
 
-    ax.text(11.9, 0.59, "【高广度 × 高损伤】P0 核心拦截区\n甜腻为总枢纽；云漫防肠胃、橙巧管苦味预期",
+    ax.text(11.9, 0.59, "【高频率 × 深影响】首要预防区\n甜腻出现最多；云漫防肠胃、橙巧讲清微苦",
             ha="right", va="top", fontsize=9.2, color="#8E2219",
             bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#B23A2E", alpha=0.88))
-    ax.text(0.35, 0.59, "【低广度 × 高损伤】P1 精准补偿区\n价格嫌贵（黑森林13.7%）需强化价值感表达",
+    ax.text(0.35, 0.59, "【低频率 × 深影响】次要引导区\n价格嫌贵（黑森林13.7%）需讲清品质体验",
             ha="left", va="top", fontsize=9.2, color="#9A4E0C",
             bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#D97724", alpha=0.88))
-    ax.text(0.35, 0.04, "【低损伤/专项区】P2 规则透明与预期提示\n周边规则（失落情绪高但未直接劝退意愿）需公告置顶",
+    ax.text(0.35, 0.04, "【影响较小 / 规则说明】日常说明区\n周边规则（虽让人失落但较少阻止购买）需提前公示",
             ha="left", va="bottom", fontsize=9.0, color="#264C66",
             bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#3E6B89", alpha=0.88))
 
