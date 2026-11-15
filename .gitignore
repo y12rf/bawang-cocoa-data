@@ -43,3 +43,5 @@ plans
 *.zip
 *.tar.gz
 *.7z
+
+scratch/
