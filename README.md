@@ -73,12 +73,34 @@
 │   ├── product_pain_summary.csv             # 单品痛点聚合汇总表
 │   ├── motivation_product_summary.csv       # 动机与单品意愿聚合表
 │   ├── data_dictionary.csv                  # 字段数据字典
+│   ├── 03痛点提及率与意愿落差行动矩阵.png   # 痛点广度 × 意愿损伤深度行动优先级矩阵
 │   └── data_sources.twbx                    # 仅含提取的基础数据源包
+│
+├── 05_weka/                                 # 任务2选做：Weka ARFF 与探索性预测分析
+│   ├── cocoa_comments_model.arff            # 标准 Weka 建模数据集
+│   ├── predictive_results.json              # 5折交叉验证逻辑回归与决策树结果
+│   └── weka_feature_importance.png          # 痛点预测优势比与低意愿占比对照图
+│
+├── 06_llm_marketing/                        # 任务4：AI 驱动营销内容与 LLM 交互日志
+│   ├── run_marketing_llm.py                 # OpenRouter 三轮校准生成与审校脚本
+│   ├── llm_dialogue_log.json                # 原始 API 多轮对话结构化日志
+│   ├── AI对话交互记录.md                    # AI 工具使用说明与三轮完整对话记录
+│   └── 营销内容定稿方案.md                  # C1–C7 最终营销交付件与主张溯源表
+│
+├── deliverables/                            # 课程最终提交三件套与演讲稿
+│   ├── 霸王茶姬可可系列大数据营销分析报告.docx # 完整分析报告（含封面、目录、图表、AI日志）
+│   ├── 霸王茶姬可可系列大数据营销期中汇报.pptx # 14 页定稿演示文档（含演讲备注）
+│   ├── 课堂展示演讲稿.md                    # 5–6 分钟课堂限时展示口播稿
+│   ├── 完整分析报告.md                      # 报告摘要镜像
+│   └── README_提交清单.md                   # 智慧树三件套提交指引
 │
 └── scripts/                                 # 核心分析与构建脚本
     ├── analysis_common.py                   # 基础分析库 (实体映射、Jaccard计算、图构网等工具函数)
     ├── build_analysis.py                    # 数据分析与网络构建主脚本 (生成 04 与 05 数据)
     ├── build_tableau_workbook.py            # Tableau 工作簿自动组装脚本
+    ├── build_weka_and_priority.py           # Weka ARFF 导出、预测建模与行动矩阵绘图脚本
+    ├── build_final_ppt.py                   # 14 页定稿 PPTX 生成脚本
+    ├── build_report.py                      # 完整 Word/Markdown 分析报告生成脚本
     └── test_analysis.py                     # 自动化验证与一致性测试脚本 (14项断言)
 ```
 
@@ -162,15 +184,23 @@ python -I scripts/test_analysis.py -v
 
 ## 成果与交付文件指引
 
-1. **任务 2（社会网络分析）**：
+1. **智慧树平台提交三件套**：
+   - 完整分析报告：`deliverables/霸王茶姬可可系列大数据营销分析报告.docx`（含封面、目录、全部分析过程、图表、AI 日志与数据集说明）
+   - PPT 演示文档：`deliverables/霸王茶姬可可系列大数据营销期中汇报.pptx`（14 页定稿版，附 `deliverables/课堂展示演讲稿.md`）
+   - 原始数据集：`01_raw/霸王茶姬可可系列_1000篇.csv`（10,032 行 / 21 字段）
+2. **任务 2（社会网络分析与探索预测）**：
    - 痛点共现网络图：`04_gephi/痛点网络图.png`（9 节点 / 26 条加权边）
    - 用户互动网络图：`04_gephi/互动网络图.png`（1,891 节点 / 1,786 条有向边）
    - Gephi 工程源文件：`04_gephi/pain_network.gephi`
    - 拓扑指标与敏感性统计：`04_gephi/network_statistics.json`、`04_gephi/sensitivity_stability.csv`
-2. **任务 3（Tableau 多维可视化）**：
+   - 选做探索性预测：`05_weka/cocoa_comments_model.arff`、`05_weka/weka_feature_importance.png`
+3. **任务 3（Tableau 多维可视化）**：
    - Tableau 打包工作簿：`05_tableau/cocoa_comments_dashboard.twbx`
-   - 核心图表截图：`05_tableau/01三饮品九痛点提及率.png`、`05_tableau/02动机与意愿分布.png`
+   - 核心图表截图：`05_tableau/01三饮品九痛点提及率.png`、`05_tableau/02动机与意愿分布.png`、`05_tableau/03痛点提及率与意愿落差行动矩阵.png`
    - 宽表与长表数据：`05_tableau/comments_analysis.csv`、`05_tableau/comments_pain_long.csv`
+4. **任务 4（AI 驱动营销内容与对话日志）**：
+   - 三轮完整对话日志：`06_llm_marketing/AI对话交互记录.md`、`06_llm_marketing/llm_dialogue_log.json`
+   - 营销内容定稿方案：`06_llm_marketing/营销内容定稿方案.md`
 
 
 

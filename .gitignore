@@ -17,6 +17,7 @@ browser_user_data/
 !04_gephi/*.png
 !05_weka/*.png
 !05_tableau/*.png
+!supplement_2026-11-12/*.png
 
 # Python environment & cache
 __pycache__/
