@@ -29,8 +29,9 @@ build/
 dist/
 *.egg-info/
 
-# ZCode / IDE / OS files
+# Agent / IDE / OS files
 .zcode/
+.workbuddy/
 .vscode/
 .idea/
 .DS_Store
