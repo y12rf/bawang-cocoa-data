@@ -389,7 +389,7 @@
           "eyebrow": "ACTION PRIORITY MA",
           "title": "P0 / P1 / P2 行动优先级",
           "sheet": "09 / 行动矩阵",
-          "lead": "P0 优先拦截甜腻、肠胃、苦怪三大高落差痛点；排队点赞虽高（59.7/条）但属声量不等于共鸣",
+          "lead": "P0 优先拦截甜腻、肠胃、苦怪三大高落差痛点；排队点赞虽高（59.7/条），但对意愿拖累有限",
           "mediaCap": "痛点提及率与意愿落差矩阵",
           "mediaUnit": "Tableau",
           "conclusion": "把有限沟通资源集中在 P0 高落差区，不被高点赞排队吐槽带偏节奏",
@@ -508,13 +508,13 @@
           "title": "研究边界与核心结论",
           "sheet": "12 / 边界与结论",
           "en": "TAKEAWAYS",
-          "zh": "结论收口",
-          "sub": "提及率不等于发病率，意愿率不等于复购率",
-          "lead": "所有结论严格限定在 442 篇 UGC 与 2,096 条观点样本内，不外推绝对因果",
+          "zh": "核心结论",
+          "sub": "社媒提及率反映讨论热度，模型仅测算意愿关联",
+          "lead": "所有结论严格限定在 442 篇 UGC 与 2,096 条观点样本内，聚焦可落地的预期管理",
           "galleryCap": "核心指标总览",
           "galleryUnit": "口径",
-          "ladderCap": "边界与策略阶梯",
-          "ladderUnit": "收口",
+          "ladderCap": "研究边界与策略",
+          "ladderUnit": "要点",
           "conclusion": "以先选甜度 + 一饮一策 + 素人区运营低成本拆解痛点，完整交付可落地闭",
           "kpis": [
             [
@@ -536,21 +536,21 @@
           "ladder": [
             {
               "k": "边界 1",
-              "en": "MENTION != INCIDENCE",
+              "en": "SAMPLE SCOPE",
               "v": "20.8",
               "unit": "%",
-              "rate": "非临床发病率"
+              "rate": "社媒提及热度"
             },
             {
               "k": "边界 2",
-              "en": "INTENT != REPURCHASE",
+              "en": "MODEL SCOPE",
               "v": "0.816",
               "unit": "AUC",
-              "rate": "关联非绝对因果"
+              "rate": "意愿关联预测"
             },
             {
-              "k": "收口 3",
-              "en": "LOW-COST STRATEGY",
+              "k": "策略 3",
+              "en": "LOW-COST PLAN",
               "v": "86.6",
               "unit": "%",
               "rate": "甜度前置一饮一策"
