@@ -13,9 +13,12 @@
 ```text
 01_raw (数据采集: DrissionPage)
   └─> 02_preclean (规则预清洗: 去重、时间窗与非目标品类剔除)
-        └─> 03_jev_labeled (Jev 决策模型语义清洗与打标)
+        └─> 03_jev_labeled (Jev 决策模型语义清洗与 28 项打标)
               ├─> 04_gephi (痛点共现网络与用户互动网络)
-              └─> 05_tableau (多维分析数据源与 Tableau 工作簿)
+              ├─> 05_tableau (多维分析数据源、Tableau 工作簿与行动矩阵)
+              └─> 05_weka (ARFF 建模数据与探索性逻辑回归预测)
+                    └─> 06_llm_marketing (受证据约束的三轮营销内容生成与合规审校)
+                          └─> deliverables (分析报告、34 页汇报 PPT 与演讲稿)
 ```
 
 ## 目录结构
@@ -167,14 +170,20 @@ python 02_preclean/preclean.py
 python 03_jev_labeled/jev_labeler.py --stage both --workers 20
 ```
 
-### 3. 执行任务 2 与任务 3 分析数据构建
+### 3. 执行任务 2–4 分析构建与营销内容生成
 
 ```bash
 # 运行数据分析与网络构建，输出 04_gephi 和 05_tableau 所需的图文件与数据表
 python -I scripts/build_analysis.py
 
+# 导出 Weka ARFF、5 折交叉验证逻辑回归预测结果与行动优先级矩阵图 (05_weka 与 05_tableau)
+python -I scripts/build_weka_and_priority.py
+
 # 组装 Tableau 工作簿 (包含痛点热图与意愿分布两张工作表)
 python -I scripts/build_tableau_workbook.py --native-package 05_tableau/data_sources.twbx
+
+# 基于前三阶段核实数据调用大模型生成 C1–C7 营销内容与三轮合规日志 (需配置 .env)
+python -I 06_llm_marketing/run_marketing_llm.py
 
 # 运行自动化一致性验证测试 (包含 14 项完整性与算法断言)
 python -I scripts/test_analysis.py -v
@@ -184,7 +193,7 @@ python -I scripts/test_analysis.py -v
 
 1. **智慧树平台提交三件套**：
    - 完整分析报告：`deliverables/霸王茶姬可可系列大数据营销分析报告.docx`（含封面、目录、全部分析过程、图表、AI 日志与数据集说明）
-   - PPT 演示文档：`deliverables/霸王茶姬可可系列大数据营销期中汇报.pptx`（12 页宽屏版，附 `deliverables/课堂展示演讲稿.md` 及交互网页版 `output/bawang-cocoa-theme05/ppt/index.html`）
+   - PPT 演示文档：`deliverables/霸王茶姬可可系列大数据营销期中汇报.pptx`（34 页宽屏定稿版，含两阶段清洗流程图、上下文拼接设计与 28 项标签字典，本地课堂展示附 `deliverables/课堂展示演讲稿.md`）
    - 原始数据集：`01_raw/霸王茶姬可可系列_1000篇.csv`（10,032 行 / 21 字段）
 2. **任务 2（社会网络分析与探索预测）**：
    - 痛点共现网络图：`04_gephi/痛点网络图.png`（9 节点 / 26 条加权边）
