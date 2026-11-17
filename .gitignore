@@ -18,9 +18,6 @@ browser_user_data/
 !05_weka/*.png
 !05_tableau/*.png
 !supplement_2026-11-12/*.png
-!output/bawang-cocoa-theme05/ppt/assets/user-media/*.png
-!output/bawang-cocoa-theme05/ppt/assets/skill/*.png
-!output/bawang-cocoa-theme05/ppt/assets/unicorn/media/*.png
 
 # Python environment & cache
 __pycache__/
